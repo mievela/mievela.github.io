@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界の地図 ― ミーヴェラ事典</title>
+<meta name="description" content="大きな陸は三つ。いちばん大きいアクイロス、人のゆりかごのあるカルドーラ、国がいくつもあるアウソラ。まわりに海と島々。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="世界の地図 ― ミーヴェラ事典">
+<meta property="og:description" content="大きな陸は三つ。いちばん大きいアクイロス、人のゆりかごのあるカルドーラ、国がいくつもあるアウソラ。まわりに海と島々。">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="../v/map_card.jpg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>:root{color-scheme:dark;--hi:#e9a25a;--ink:#efe9df;--sub:#a9a39a;--line:rgba(239,233,223,.14);--card:rgba(255,255,255,.035);--card2:rgba(233,162,90,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+html,body{margin:0;background:#070a18;color:var(--ink);font:17px/2 "Zen Kaku Gothic New",sans-serif;font-feature-settings:"palt" 0}
+img{max-width:100%}
+a{color:var(--hi);text-underline-offset:3px}a:hover{color:#f3c08a}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px max(3vw,16px);background:linear-gradient(#0b1026,#070a18);border-bottom:1px solid var(--line)}
+header b{font:700 20px "Shippori Mincho",serif;letter-spacing:.06em}
+header small{display:block;font-size:11px;color:var(--sub);letter-spacing:.3em}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(7,10,24,.5)}.gnav a:hover,.gnav a:focus-visible{background:color-mix(in srgb,var(--hi) 22%,rgba(7,10,24,.5));outline:none}.gnav a[aria-current]{background:color-mix(in srgb,var(--hi) 30%,rgba(7,10,24,.6));border-color:var(--hi)}a.home{color:inherit;text-decoration:none;flex:none}header small{white-space:nowrap}@media(max-width:600px){.gnav{gap:4px}.gnav a{padding:4px 9px;font-size:12px}}
+
+.hero{position:relative;min-height:380px;display:flex;align-items:flex-end;background:#070a18 var(--img) var(--pos,center)/cover no-repeat;background-clip:padding-box;border-bottom:1px solid var(--line)}
+.hero.home{min-height:320px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,24,.05) 0%,rgba(7,10,24,.25) 40%,rgba(7,10,24,.92) 88%,#070a18 100%)}
+.hero .in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 max(3vw,16px) 30px}
+.crumbs{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:0 .5em;font-size:13px;color:var(--sub);letter-spacing:.12em}
+.crumbs li+li::before{content:"›";margin-right:.5em;color:var(--hi)}.crumbs a{color:var(--sub);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.hero h1{font:700 clamp(30px,4.4vw,50px)/1.35 "Shippori Mincho",serif;letter-spacing:.12em;margin:0 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero .lead{font:500 19px/1.9 "Shippori Mincho",serif;margin:0;max-width:36em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+
+.lay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding:36px max(3vw,16px) 80px}
+.lay.wide{grid-template-columns:200px minmax(0,40em) 190px;justify-content:space-between;gap:40px}
+.side{font-size:14px;line-height:1.7;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:8px}
+.side .top{display:block;font:700 17px "Shippori Mincho",serif;letter-spacing:.08em;color:var(--ink);text-decoration:none;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.side h3{font:600 12px "Zen Kaku Gothic New",sans-serif;color:var(--sub);letter-spacing:.2em;margin:18px 0 4px}
+.side ul{list-style:none;margin:0;padding:0}.side li a{display:block;color:#d8d2c8;text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid transparent}
+.side li a:hover{color:var(--ink)}.side li.cur a,.side .top.cur{color:var(--hi);border-left-color:var(--hi)}
+.ptoc{position:sticky;top:16px;align-self:start;font-size:13px;line-height:1.6}
+.ptoc p,.ontop p{margin:0 0 8px;font-size:12px;color:var(--sub);letter-spacing:.2em}
+.ptoc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}.ptoc a{display:block;padding:5px 0 5px 12px;color:#d8d2c8;text-decoration:none}.ptoc a:hover{color:var(--hi)}
+.ontop{display:none;margin:0 0 28px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ontop ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ontop a{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.6}.ontop a:hover{border-color:var(--hi);color:var(--hi)}
+main{min-width:0}
+main>section{margin:0 0 8px}
+main h2{font:700 25px/1.5 "Shippori Mincho",serif;letter-spacing:.1em;margin:2.4em 0 .9em;padding:0 0 10px;border-bottom:1px solid var(--line);position:relative}
+main h2::after{content:"";position:absolute;left:0;bottom:-1px;width:3em;height:2px;background:var(--hi)}
+main>section:first-child h2,main>h2:first-child{margin-top:.6em}
+main h3{font:700 19px/1.6 "Shippori Mincho",serif;letter-spacing:.08em;margin:1.9em 0 .6em;padding-left:12px;border-left:3px solid var(--hi)}
+main h4{font:700 17px/1.6 "Shippori Mincho",serif;margin:1.6em 0 .5em}
+main p{margin:0 0 1.1em;max-width:38em}
+main .intro{font-size:18px;color:#f3ede3}
+main ul,main ol{padding-left:1.3em;margin:0 0 1.4em;max-width:38em}main li{margin:.35em 0}main li::marker{color:var(--hi)}
+main b{color:#f8f0e2;font-weight:700}code{font-family:inherit}
+
+main ul.terms{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+ul.terms li{margin:0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-top:2px solid color-mix(in srgb,var(--hi) 70%,transparent);border-radius:8px;line-height:1.85;font-size:15.5px}
+ul.terms li>b:first-child{display:block;font:700 17px/1.5 "Shippori Mincho",serif;color:var(--hi);margin-bottom:4px;letter-spacing:.06em}
+main ul.flow{list-style:none;padding:0 0 0 22px;position:relative}
+main ul.flow::before{content:"";position:absolute;left:5px;top:.9em;bottom:.9em;width:1px;background:color-mix(in srgb,var(--hi) 45%,transparent)}
+ul.flow li{position:relative;margin:0 0 .7em}ul.flow li::before{content:"";position:absolute;left:-21px;top:.78em;width:9px;height:9px;border-radius:50%;background:#070a18;border:2px solid var(--hi)}
+
+figure.pic{margin:4px 0 22px;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;background:#0b1026}
+figure.pic img{display:block;width:100%;height:100%;object-fit:cover}
+
+.tbl{margin:14px 0 26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.75}
+th,td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+th{background:rgba(233,162,90,.13);font-weight:600;font-size:13px;letter-spacing:.1em;color:#f1dcc2;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+@media(min-width:701px){.tbl:not(.many) td.s{white-space:nowrap}}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}
+tbody tr:hover td{background:rgba(233,162,90,.06)}
+td.k{font-weight:600;color:#f8f0e2;min-width:6.5em;word-break:keep-all;overflow-wrap:anywhere}td.k b{color:var(--hi);font-family:"Shippori Mincho",serif;font-size:16.5px}
+td.k img.th{display:block;width:132px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin:2px 0 8px;border:1px solid var(--line)}
+.tbl.many{border:0;border-radius:0;overflow:visible}
+.tbl.many table,.tbl.many tbody{display:block}.tbl.many thead{display:none}
+.tbl.many tr{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:20px;margin:0 0 14px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-left:3px solid color-mix(in srgb,var(--hi) 70%,transparent);border-radius:8px}
+.tbl.many td{grid-column:2;border:0;padding:3px 0;background:none!important}
+.tbl.many td{display:grid;grid-template-columns:6.2em minmax(0,1fr);column-gap:12px}
+.tbl.many td::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);letter-spacing:.08em;line-height:1.6;padding-top:.3em}
+.tbl.many td.k{display:block;grid-column:1;grid-row:1/span 9;font-size:16.5px}.tbl.many td.k::before{display:none}
+.tbl.many td.k img.th{width:100%}
+
+.rel{margin:56px 0 0;padding-top:8px}
+.rel h2{margin-top:0}
+.rel .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+main ul.terms li:last-child:nth-child(odd){grid-column:1/-1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;list-style:none;margin:0;padding:0;max-width:none}
+.cards li{margin:0}
+.card{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--hi);transform:translateY(-2px);color:var(--ink)}
+.card .im{aspect-ratio:16/9;background:#0b1026 var(--img) var(--pos,center)/cover no-repeat}
+.card .tx{padding:12px 14px 14px}
+.card .sh{display:block;font-size:11px;color:var(--sub);letter-spacing:.2em}
+.card b{display:block;font:700 18px/1.5 "Shippori Mincho",serif;color:var(--ink);letter-spacing:.06em;margin:2px 0 4px}
+.card span.d{display:block;font-size:14px;line-height:1.75;color:#cfc8bd}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:32px 0 0}
+.pn a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}.pn a:hover{border-color:var(--hi)}
+.pn small{display:block;font-size:12px;color:var(--sub);letter-spacing:.2em}.pn .nx{text-align:right;grid-column:2}
+.totoc{display:none;font-size:14px;margin:0 0 14px}
+
+.lay.home{display:block;max-width:1180px}
+.home .intro{max-width:36em;font:500 18px/2.1 "Shippori Mincho",serif}
+.home h2{margin-top:1.8em}
+.home .cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.home .card.big{flex-direction:row}.home .card.big .im{flex:0 0 46%;aspect-ratio:auto;min-height:220px}.home .card.big .tx{padding:22px 24px;align-self:center}
+.home li.big{grid-column:1/-1}
+footer.gfoot{background:#1a0e08;color:var(--sub);padding:40px max(6vw,16px);font-size:14px;line-height:1.8}footer.gfoot small{font-size:12px}
+@media(max-width:1239px){.lay.wide{grid-template-columns:200px minmax(0,1fr);gap:48px}.ptoc{display:none}.ontop{display:block}}
+@media(max-width:860px){
+.hero{min-height:300px}.hero .in{padding-bottom:22px}.hero h1{font-size:31px;letter-spacing:.08em}.hero .lead{font-size:16.5px;line-height:1.85}
+.lay,.lay.wide{display:flex;flex-direction:column;gap:0;padding-top:24px}.side{order:2;position:static;max-height:none;width:100%;margin-top:48px;padding:20px 0 0;border-top:1px solid var(--line)}.totoc{display:block}
+html,body{font-size:16px;line-height:1.95}main h2{font-size:22px}main .intro{font-size:16.5px}
+.side li a{padding:8px 0 8px 12px}.ontop a{padding:7px 14px}.totoc a{display:inline-block;padding:6px 0}
+.home .card.big{flex-direction:column}.home .card.big .im{flex:none;aspect-ratio:16/9;min-height:0}.home .card.big .tx{padding:14px 16px}
+}
+@media(max-width:700px){
+.tbl{border:0;border-radius:0;overflow:visible}
+.tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl thead{display:none}
+.tbl tr,.tbl.many tr{display:block;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-left:3px solid color-mix(in srgb,var(--hi) 70%,transparent);border-radius:8px;padding:8px 14px 10px}
+.tbl tbody tr:nth-child(even) td,.tbl tbody tr:hover td{background:none}
+.tbl td{border:0;padding:3px 0;font-size:15px}
+.tbl td{display:grid;grid-template-columns:5.6em minmax(0,1fr);column-gap:10px}
+.tbl td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--sub);letter-spacing:.06em;line-height:1.6;padding-top:.35em}
+.tbl td.k{display:block;padding:4px 0 6px;font-size:16.5px}.tbl.many td.k{grid-row:auto}.tbl td.k::before{display:none}
+.tbl td.k img.th{width:100%;aspect-ratio:16/7;margin:2px 0 10px}
+.tbl td:empty{display:none}
+main ul.terms{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr 1fr;gap:10px}.card b{font-size:16px}.card span.d{font-size:13px;line-height:1.7}.card .tx{padding:10px 11px 12px}
+.home .cards{grid-template-columns:1fr 1fr;gap:10px}
+.pn{grid-template-columns:1fr}.pn .nx{grid-column:1}
+.rel .cards{grid-template-columns:1fr;gap:10px}.rel .card{flex-direction:row}.rel .card .im{flex:0 0 38%;aspect-ratio:auto;min-height:96px}.rel .card .tx{align-self:center}
+}</style></head><body>
+<header><a class="home" href="../index.html"><b>事典</b><small>ミーヴェラ</small></a><nav class="gnav" aria-label="サイト"><a href="../map.html">世界地図</a><a href="../timeline.html">年表</a><a href="../gods.html">十二柱と暦</a><a href="../races.html">民</a><a href="../index.html#works">作品</a><a href="index.html" aria-current="page">事典</a></nav></header>
+<div class="hero" style="--img:url(../v/map_card.jpg);--pos:center 45%"><div class="in"><ol class="crumbs" aria-label="いる所"><li><a href="index.html">ミーヴェラ事典</a></li><li>国</li></ol><h1>世界の地図</h1><p class="lead">大きな陸は三つ。いちばん大きいアクイロス、人のゆりかごのあるカルドーラ、国がいくつもあるアウソラ。まわりに海と島々。</p></div></div>
+<div class="lay wide"><nav class="side" id="toc" aria-label="事典"><a class="top" href="index.html">ミーヴェラ事典</a><h3>星と神</h3><ul><li><a href="cycle.html">命の巡り</a></li><li><a href="dragons.html">竜</a></li><li><a href="twelve.html">十二柱</a></li></ul><h3>歴史</h3><ul><li><a href="eras.html">時代の一覧</a></li></ul><h3>国</h3><ul><li><a href="languages.html">言葉と文字</a></li><li class="cur"><a href="map.html">世界の地図</a></li><li><a href="nations.html">国の一覧</a></li><li><a href="nature.html">生き物と草木</a></li><li><a href="races.html">人の種族と獣の民</a></li></ul><h3>人</h3><ul><li><a href="keepers.html">神官</a></li><li><a href="retake.html">破軍</a></li></ul><h3>暮らし</h3><ul><li><a href="festivals.html">暦と祭</a></li><li><a href="legends.html">言い伝え</a></li><li><a href="prayers.html">祈りの言葉</a></li><li><a href="towns.html">町</a></li></ul><h3>歌に語られた事（おとぎ話）</h3><ul><li><a href="songs.html">歌に語られた世界リシェラ</a></li></ul></nav><main><p class="totoc"><a href="#toc">事典の目次へ</a></p><nav class="ontop" aria-label="このページ"><p>このページの見出し</p><ol><li><a href="#s1">三つの大陸と海</a></li><li><a href="#s2">カルドーラ</a></li><li><a href="#s3">アクイロス</a></li><li><a href="#s4">アウソラと海の国々</a></li><li><a href="#s5">ガヴァールのいま</a></li><li><a href="#s6">国と国のあいだ</a></li><li><a href="#s7">気候と天気</a></li></ol></nav><p class="intro">地図のまん中は、人のゆりかごガヴァール。人はここから世界中へ広がった。</p>
+<section><h2 id="s1">三つの大陸と海</h2>
+<p>大陸の名は、むかし機煌《フルゴル》の国インドゥペラが地図を作って付けた。</p>
+<div class="tbl"><table><thead><tr><th>名</th><th>どこ</th><th>どんな所</th></tr></thead><tbody><tr><td class="k"><b>カルドーラ</b></td><td data-l="どこ" class="s"><span>地図のまん中</span></td><td data-l="どんな所"><span>人のゆりかごガヴァールと、ヴォルセニア同盟の国々がある大陸</span></td></tr><tr><td class="k"><b>アクイロス</b></td><td data-l="どこ" class="s"><span>北</span></td><td data-l="どんな所"><span>いちばん大きい大陸。南の地に帝国デベラトールがある。奥は氷の荒れ地</span></td></tr><tr><td class="k"><b>アウソラ</b></td><td data-l="どこ" class="s"><span>東</span></td><td data-l="どんな所"><span>遠い国カクラと、草原ナルタルがある大陸</span></td></tr><tr><td class="k"><b>瑠璃海</b>（るりのうみ）</td><td data-l="どこ" class="s"><span>カルドーラの南</span></td><td data-l="どんな所"><span>南の海。島々の小さな国々ヘヌアと、南の島の国ヴァイホロがある</span></td></tr><tr><td class="k">北の海</td><td data-l="どこ"><span>アクイロスのまわり</span></td><td data-l="どんな所"><span>荒い海。漁師とサマク族は、よい名に言い換えて <b>ダフィア</b>（温かい）と呼ぶ。地図の名は <b>アトルム</b></span></td></tr><tr><td class="k"><b>ヴェストラ</b></td><td data-l="どこ"><span>カルドーラの西の大海原の先</span></td><td data-l="どんな所"><span>むかし、インドゥペラの船は西の海を渡り、ヴェストラへも行ったと伝わる。いまは、西への道を覚えている者はいない。知恵の国レトリアンより先の海に、どんな島があるかは分からない</span></td></tr></tbody></table></div>
+<ul><li>一つの所に、名が二つ三つある事が多い。土地の名は、近くに住んで語りついだ民の言葉で付く。外の国の人は、自分の言葉の名で呼ぶ</li><li>帝国の書き付けは、従えた地を古い言葉と数で呼ぶ（「ディキオ・テルティア」＝力の下の、三つめ、のように）。人は自分の国の名で呼び続ける</li></ul>
+</section>
+<section><h2 id="s2">カルドーラ</h2>
+<div class="tbl"><table><thead><tr><th>所</th><th>どこ</th><th>どんな所</th></tr></thead><tbody><tr><td class="k">人のゆりかご <b>ガヴァール</b></td><td data-l="どこ"><span>カルドーラのまん中</span></td><td data-l="どんな所"><span>人が世界へ広がりはじめた地。祈りの時代の聖地で、のちに機煌の国インドゥペラの都クナブロスになった。第三劫災で地の底へ沈んだ。沈んだ都は、いまは近づいてはならない地で、どの国の物でもない。いちばんやせた地でもある</span></td></tr><tr><td class="k"><b>静焔湖</b>（せいえんこ）</td><td data-l="どこ" class="s"><span>ガヴァールの平原</span></td><td data-l="どんな所"><span>第五劫災の湖。千火の夜、燃える水の大水が平原の古いくぼみに落ちた。夜空を渡った火も、ここに落ちて消えた。大水にのまれた両軍の兵たちが眠る所でもある</span></td></tr><tr><td class="k">賢者の塚</td><td data-l="どこ"><span>静焔湖を見下ろす丘</span></td><td data-l="どんな所"><span>千火の夜に燃えつきた賢者アベラールを、仲間たちが葬った塚。暁鐘祭の日には人々が集まり、死んだ人への祈りをささげる（<a href="festivals.html">暦と祭</a>）</span></td></tr><tr><td class="k"><b>ヴォルセニア</b></td><td data-l="どこ"><span>ガヴァールを囲む南・東・西・北西の四つの国と、瑠璃海の島々</span></td><td data-l="どんな所"><span>聖地を大事にしてきた祈りの国々。同盟の名であり、同盟の国々のある地方の名でもある。千火の夜に焼かれた</span></td></tr><tr><td class="k">大河 <b>ニヴァラ</b></td><td data-l="どこ"><span>ガヴァールの西から西の海へ</span></td><td data-l="どんな所"><span>土地の言葉で「満ちて引く水」。商いの国カダカラの都は、この大河の中洲と河岸にある。人は川の水の増え引きを読んで暮らす。いちばん上の方は、雨の季にだけ水が走る。高地の谷々の川が次々に足して、大河になる</span></td></tr><tr><td class="k"><b>翠帳の森</b>（すいちょうのもり）</td><td data-l="どこ" class="s"><span>ガヴァールの東</span></td><td data-l="どんな所"><span>森の国フォンセルヴの大きな森。都は、森の浅い所と奥のあいだの、泉のほとりにある。西のへりは、草木の根づかない乾いた荒れ地に面する。千火の夜に、この西のへりが焼けた。いちばん奥には、古い大きな木々が残る</span></td></tr><tr><td class="k">砂の荒れ地 <b>ザムダラ</b></td><td data-l="どこ" class="s"><span>ガヴァールの北</span></td><td data-l="どんな所"><span>第二劫災で、聖戦の軍が集まった草原が焼けた跡。焼ける前の草原の名は <b>ヴィレトゥム</b> で、帝国はいまもそう呼ぶ。エギン族は <b>エギンディル</b> と呼ぶ</span></td></tr><tr><td class="k">塩の沼 <b>パルサル</b></td><td data-l="どこ"><span>カルドーラの北のはしの低い土地</span></td><td data-l="どんな所"><span>第四劫災で塩の沼になった地。雨の季は浅く水がはる。乾く季は、白い塩の殻と黒い浅い水のまだらになる。古い石の土手道が、沼を北へまっすぐ渡る。人は住まないが、鳥は来る</span></td></tr><tr><td class="k">竜の荒れ地 <b>クルガル</b></td><td data-l="どこ"><span>カルドーラの北西の高い山々。北西の海べまで続く</span></td><td data-l="どんな所"><span>竜の住む荒れ地。岩の割れ目に煌石《シレクス》の筋が走り、ぼんやり光る。高地の国ボルヴァルドの砦から、大きな滝 <b>ロガフォス</b> と、いちばん高い峰 <b>ヴァルティンド</b> が遠くに見える。どちらも古き竜のすみかである（<a href="dragons.html">竜</a>）</span></td></tr><tr><td class="k">となりの国 <b>ダウラハト</b></td><td data-l="どこ"><span>カルドーラの北のはし。アクイロスへ続く陸の道の上</span></td><td data-l="どんな所"><span>第四劫災のあと、ヴォルセニア同盟が、祈りの国の人を住まわせた国。沈んだ都への北の口と、陸の道を見張るためである。いまは帝国に従えられている（<a href="retake.html">破軍</a>）。国は、細い陸の上を南から北へ続く。南は、砂の荒れ地ザムダラに面する。都は、岩の多い山にある。その北に塩の沼パルサルがあり、北のはしは峠である</span></td></tr><tr><td class="k">知恵の国 <b>レトリアン</b></td><td data-l="どこ"><span>カルドーラの西。ニヴァラの河口の沖の、二つの島</span></td><td data-l="どんな所"><span>石の学び舎と、大きな書庫の国。都は、大きい方の島の、東を向いた入り江にある。入り江の港から草の斜面が上がり、低い石の長い棟が並ぶ。斜面の上に、いちばん長い学び舎と、そばの泉がある。小さい方の島にも、書き物をしまう所がある</span></td></tr></tbody></table></div>
+<ul class="flow"><li>カルドーラの北は細い陸の道になり、アクイロスへ続く。ダウラハトは、その細い陸の上にある</li><li>北西はクルガルの高い山々で、海べまで続く。その岸に人の国は無い。高地の国ボルヴァルドは、山々の内側の谷々の国で、海を持たない</li><li>同盟の国々から北への陸の道は、ザムダラの西のふちを回る。道は、クルガルの東のはしとザムダラにはさまれた細い地を通る。その上のふちに、ボルヴァルドのいちばん東の砦が立つ。砦からは、下の道と帝国の地が見える。砦の火は、ふちづたいに都まで知らせを送る。砦の立つあたりの、ボルヴァルドの地は <b>スポルズ</b> と呼ばれる。第四劫災で、ボルヴァルドが国ざかいを守った戦いの所で、その戦いを <b>スポルズの戦い</b> と呼ぶ</li><li>北への陸の道は、カダカラの上の方の川港から始まる。川船で来た麦は、ここで獣の背に移る。道に泉は無いので、人も荷も歩く。一日の道のりごとに、獣の便の宿が立つ</li><li>道の通る細い地は、どの国の土地でもない。道の先の、帝国の地の手前に、商人の館と両替の町がある。町には、カダカラの旗の立つ小さな砦が一つある。その向こうが、帝国の地である</li><li>帝国の地に入ると、すぐに帝国の側の両替の町がある。陸の道は、そこからダウラハトの町々と都を通る。塩の沼は、古い石の土手道で渡る。道は峠へ上り、アクイロスへ出る。峠の砦は、いまは跡である。道ぞいの町ごとに、帝国のとりでが立つ。門の前には白い灯が立ち、門のわきに駅がある</li><li>沈んだ都への北の口へは、別の道で行く。ダウラハトの南の地で陸の道と分かれ、ザムダラを縦に渡る道である</li><li>西はニヴァラの河口で、沖にレトリアンの二つの島がある。都は大きい方の島にある。二つの島のあいだは、船で渡るか、泉から泉へ飛ぶ。大陸からの船は、都の入り江の港に着く</li><li>南は、ブリマールの陸が瑠璃海へつき出る。両わきは湾で、先に島々が続く。都ブリマールは、つき出た陸の先の、岩の島の上にある。先の島々のうち、山の島々には、船の木の森がある。開いた海には、岩の柱の立つ島々がある</li><li>東は翠帳の森。その先は海で、アウソラとは海でへだたる</li><li>森から陸で外へ出る道は、森の西の口を通る。都から西へ森のへりを抜け、荒れ地と平原をこえると、ふちの砦ブルテッシュに着く。森の南は、人の入らない尾根である</li><li>ブリマールから陸で外へ出る道は、北へ向かう。都から北へ進み、平原の手前の村を出て、賢者の塚のそばを通り、平原をこえると、ふちの砦ヤザルに着く。国の西と東の肩は、人の入らない尾根である。カダカラや森の国との行き来は、海を回る</li></ul>
+</section>
+<section><h2 id="s3">アクイロス</h2>
+<div class="tbl"><table><thead><tr><th>所</th><th>どこ</th><th>どんな所</th></tr></thead><tbody><tr><td class="k">帝国 <b>デベラトール</b></td><td data-l="どこ"><span>アクイロスの南の地</span></td><td data-l="どんな所"><span>やせた寒い地。都はフォルナス。帝国はまず、アクイロスの中の国々を従えた（<a href="nations.html">国の一覧</a>）</span></td></tr><tr><td class="k">機煌獄の焼け跡</td><td data-l="どこ"><span>アクイロスの南の岬</span></td><td data-l="どんな所"><span>帝国が機煌獄《トルメントゥム》を建て、燃える水を作った所。千火の夜に、岬のとりでごと焼けた。帝国の空の船の台も、そこにいた船ごと焼けた</span></td></tr><tr><td class="k">アクイロスの奥</td><td data-l="どこ" class="s"><span>アクイロスの北</span></td><td data-l="どんな所"><span>氷の荒れ地。熊の古き竜ザルモクシスと、獣の民のメドヴァ族が住む</span></td></tr></tbody></table></div>
+<ul><li>アクイロスは、南から北へ、三つに続く。帝国と、従えられた国々のある南の地。その北の雪の地。奥の氷の荒れ地。雪の地は、そのまま奥へ続く</li><li>従えられた国々の地は、南の地の東と西にある</li><li>カルドーラからの陸の道は、峠をこえてアクイロスへ入り、都フォルナスへ続く</li><li>アクイロスの従えられた国は、八つある。そのうちステオラ・アンハガ・ロドル・フリムの四つは、町一つが、そのまま国である（<a href="nations.html">国の一覧</a>）</li></ul>
+</section>
+<section><h2 id="s4">アウソラと海の国々</h2>
+<figure class="pic"><img src="../v/henua.jpg" alt="" loading="lazy"></figure>
+<div class="tbl"><table><thead><tr><th>所</th><th>どこ</th><th>どんな所</th></tr></thead><tbody><tr><td class="k">遠い国 <b>カクラ</b></td><td data-l="どこ" class="s"><span>アウソラ</span></td><td data-l="どんな所"><span>水田の広がる川の国。国の芯を、大きな川 <b>ギンカン</b> が流れる。都は、国と同じ名のカクラ。東の海べに面し、帝国に取られる前は、カキワへいちばん多く船を出した。帝国は海を渡って攻め、従えた。千火の夜には、東の海べの帝国のとりでが焼けた</span></td></tr><tr><td class="k">草原 <b>ナルタル</b></td><td data-l="どこ" class="s"><span>アウソラ</span></td><td data-l="どんな所"><span>草原の部族が、馬とともに移り住む地。南の内陸は砂の荒れ地</span></td></tr><tr><td class="k">閉じた島の国 <b>カキワ</b></td><td data-l="どこ"><span>アウソラの東の海の島</span></td><td data-l="どんな所"><span>都はトキジク。港はカザマチ。決まった年に来る船だけを通す</span></td></tr><tr><td class="k">島々の小さな国々 <b>ヘヌア</b></td><td data-l="どこ"><span>瑠璃海。ブリマールとヴァイホロの間</span></td><td data-l="どんな所"><span>長のいる島は七つ。島の名は、島ごとの民の言葉で付く（ランギホエ、プナカイ）</span></td></tr><tr><td class="k">南の島の国 <b>ヴァイホロ</b></td><td data-l="どこ"><span>ブリマールよりさらに遠い南東の島</span></td><td data-l="どんな所"><span>都はホコラウ。南の海の商いの通り道</span></td></tr></tbody></table></div>
+<ul class="flow"><li>アウソラは、カルドーラとは、海でへだたる</li><li>草原ナルタルとカクラは、カクラの地のふちで接する。ふちには、米と馬の市ナイマーがある</li><li>草原ナルタルは、部族ごとの草地に分かれる。古い都の泉エゼン・ボラグは、どの部族の物でもない</li><li>部族の草地にも、小さな泉の祈りの場がある</li><li>草原の南のへりでは、草原の部族が、砂の荒れ地のダバル族と井戸を争う。井戸を分け合う村もある</li><li>東の海べの、人の住まない岬の崖には、獣の民のアエタル族が住む</li><li>インドゥペラは世界の多くを従えたので、その遺跡は三つの大陸と島々の各地に残る</li></ul>
+</section>
+<section><h2 id="s5">ガヴァールのいま</h2>
+<figure class="pic"><img src="../v/gavar.jpg" alt="" loading="lazy"></figure>
+<p>ガヴァールは三つの輪になっている。</p>
+<ul><li><b>まん中のくぼみ</b>：沈んだ都のくぼみ。だれも入らない</li><li><b>くぼみのふち</b>：国ごとの砦が並ぶ。南は海の国ブリマールの <b>ヤザル</b>、西は商いの国カダカラの <b>ザヴェナ</b>、東は森の国フォンセルヴの <b>ブルテッシュ</b>。ふちの崖の下には、古い遺物のかけらが散る。帝国が遺物を買うので、こっそり降りて拾い、売る人がいる。砦の兵が、その人を捕らえる。沈んだ都に近づく事は、国の法でも禁じられている</li><li><b>外の輪の平原</b>：どの国の土地でもない。国々の土地は、平原の手前で終わる。町も村も無い。聖地の泉は都とともに沈み、祈りの場は立たない。南のふちの砦の外にだけ、兵と巡礼と商人の泊まる小さな町がある。町だけの名は無く、砦の名のまま、ヤザルの町と呼ぶ</li><li>人は暁鐘祭の日、近くの村から歩いて、湖を見下ろす賢者の塚へ来る</li><li>湖の向こう岸の先に、竜の神クルシェドラの落ちた跡がある。遠くからは丘の連なりに見える。人はそこへ近寄らない</li></ul>
+</section>
+<section><h2 id="s6">国と国のあいだ</h2>
+<ul><li>竜の荒れ地と人の国のあいだには、緑の終わる線がある。人はその先へ入らない</li><li>国ざかいには、境の石を置く。両側の村は年に一度、石の前に集まって、石が動いていないかを確かめる（<a href="festivals.html">暦と祭</a> の饗石祭）</li></ul>
+</section>
+<section><h2 id="s7">気候と天気</h2>
+<div class="tbl"><table><thead><tr><th>国・所</th><th>多い天気</th></tr></thead><tbody><tr><td class="k">海の国ブリマール</td><td data-l="多い天気"><span>雨と、海から来る強い風。夏は晴れが続く</span></td></tr><tr><td class="k">森の国フォンセルヴ</td><td data-l="多い天気"><span>雨と霧。雪はほとんど降らない</span></td></tr><tr><td class="k">商いの国カダカラ</td><td data-l="多い天気"><span>雨の季と乾く季が、はっきり分かれる。川べは朝の霧</span></td></tr><tr><td class="k">高地の国ボルヴァルド</td><td data-l="多い天気"><span>雪と吹雪。谷に霧。ところどころに、熱い水の出る谷</span></td></tr><tr><td class="k">島々の小さな国々ヘヌア</td><td data-l="多い天気"><span>向きを変える強い風、にわか雨</span></td></tr><tr><td class="k">南の島の国ヴァイホロ</td><td data-l="多い天気" class="s"><span>熱波と雨</span></td></tr><tr><td class="k">知恵の国レトリアン</td><td data-l="多い天気" class="s"><span>強い風と霧</span></td></tr><tr><td class="k">閉じた島の国カキワ</td><td data-l="多い天気"><span>季節の風。港は風を待つ</span></td></tr><tr><td class="k">となりの国ダウラハト</td><td data-l="多い天気"><span>晴れと乾いた風。岩山の乾いた地に砂嵐。塩の沼のあたりは、雨の季と乾く季</span></td></tr><tr><td class="k">帝国の地</td><td data-l="多い天気"><span>雪と吹雪、乾いた冷たい風</span></td></tr><tr><td class="k">アクイロスの奥</td><td data-l="多い天気" class="s"><span>吹雪</span></td></tr><tr><td class="k">遠い国カクラ</td><td data-l="多い天気"><span>雨。夏は雷雨の多い地方がある</span></td></tr><tr><td class="k">草原ナルタル</td><td data-l="多い天気" class="s"><span>強い風。南は砂嵐</span></td></tr></tbody></table></div>
+<ul><li>暦の十二の月は世界で一つ。季節のふだんの呼び方は、土地ごとにちがう（<a href="festivals.html">暦と祭</a>）</li><li>劫災の間だけ、天気が長く変わる。第五劫災から数年のいま、天気はもとに戻っている</li><li>どの国にも、国の多い天気とちがう地方が一つ二つある。その地方でしか取れない草・石・獣がある（<a href="nature.html">生き物と草木</a>）</li></ul>
+</section><section class="rel"><h2 id="rel">あわせて読む</h2><ul class="cards"><li><a class="card" href="festivals.html"><span class="im" style="--img:url(../gm/m01.jpg);--pos:center 55%"></span><span class="tx"><span class="sh">暮らし</span><b>暦と祭</b><span class="d">十二の月と、祈りの国々に伝わる祭。</span></span></a></li><li><a class="card" href="dragons.html"><span class="im" style="--img:url(../v/tl_dis5.jpg);--pos:center 40%"></span><span class="tx"><span class="sh">星と神</span><b>竜</b><span class="d">人より古くから、荒れ地に生きる者。</span></span></a></li><li><a class="card" href="retake.html"><span class="im" style="--img:url(../v/tl_teikoku.jpg);--pos:center 50%"></span><span class="tx"><span class="sh">人</span><b>破軍</b><span class="d">従えられた国で、国と祈りを取り戻そうとする人々。</span></span></a></li><li><a class="card" href="nations.html"><span class="im" style="--img:url(../v/st2.jpg);--pos:center 60%"></span><span class="tx"><span class="sh">国</span><b>国の一覧</b><span class="d">祈りの国々と、神々との縁を断った帝国。</span></span></a></li><li><a class="card" href="nature.html"><span class="im" style="--img:url(../v/st1.jpg);--pos:center 55%"></span><span class="tx"><span class="sh">国</span><b>生き物と草木</b><span class="d">同じ獣と草木が、土地ごとに姿を変える。</span></span></a></li></ul></section><nav class="pn" aria-label="前と次"><a class="pv" href="languages.html"><small>前の項</small>言葉と文字</a><a class="nx" href="nations.html"><small>次の項</small>国の一覧</a></nav></main><nav class="ptoc" aria-label="このページの見出し"><p>このページ</p><ol><li><a href="#s1">三つの大陸と海</a></li><li><a href="#s2">カルドーラ</a></li><li><a href="#s3">アクイロス</a></li><li><a href="#s4">アウソラと海の国々</a></li><li><a href="#s5">ガヴァールのいま</a></li><li><a href="#s6">国と国のあいだ</a></li><li><a href="#s7">気候と天気</a></li></ol></nav></div>
+<footer class="gfoot">ミーヴェラ<br><small>© 2026 Mievela　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>
+</body></html>
