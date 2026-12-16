@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界地図 ― ミーヴェラ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="世界地図 ― ミーヴェラ">
+<meta property="og:description" content="夜の星を見下ろし、望む地へ降り立つ。">
+<meta property="og:image" content="https://mievela.github.io/v/og_map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--ai:#05070f;--hi:#e9a25a;--ice:#e8eef5;--ink:#efe9df;--sub:#a9a39a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--ai);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow:hidden}
+h1,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;margin:0}
+a{color:inherit}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3;transition:opacity .4s}
+body.busy #labels{opacity:0}
+.lb{position:absolute;left:0;top:0;color:#b8cbe6;font:500 clamp(13px,1.25vw,17px)/1 "Shippori Mincho",serif;letter-spacing:.6em;text-shadow:0 0 14px #000,0 0 6px #000,0 0 3px #000,0 0 1px #000;white-space:nowrap;opacity:1;padding:.5em 1.1em .5em 1.7em;margin:-.5em 0 0 -1.7em;border-radius:50%;background:radial-gradient(closest-side,rgba(4,8,16,.72),rgba(4,8,16,.45) 60%,rgba(4,8,16,0));will-change:transform;pointer-events:none}
+.lb.sm{font-size:clamp(11px,1vw,14px);letter-spacing:.45em;color:#9fc4e0;opacity:.6;font-style:italic;background:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:700 clamp(13px,1.35vw,18px) "Shippori Mincho",serif;text-shadow:0 0 10px #000,0 0 3px #000;white-space:nowrap;will-change:transform}
+.pin span{letter-spacing:.12em;transition:transform .3s,color .3s}
+.pin i{width:2px;height:34px;background:linear-gradient(var(--hi),transparent);opacity:.8}
+.pin b{width:12px;height:12px;margin-top:-4px;border-radius:50%;background:var(--hi);box-shadow:0 0 14px 4px rgba(233,162,90,.7);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 6px 1px rgba(233,162,90,.5)}}
+.pin.ice i{background:linear-gradient(var(--ice),transparent)}.pin.ice b{background:var(--ice);box-shadow:0 0 14px 4px rgba(232,238,245,.75)}
+.pin:hover span,.pin:focus-visible span{transform:translateY(-4px);color:#fff}
+.pin:focus-visible{outline:none}
+#peek{position:fixed;z-index:6;width:min(280px,70vw);background:rgba(5,7,15,.82);border:1px solid rgba(233,162,90,.35);border-radius:8px;overflow:hidden;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;backdrop-filter:blur(6px)}
+#peek.on{opacity:1;transform:none}
+#peek img,#peek video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#05070f}
+#peek div{padding:8px 12px 10px}
+#peek b{font-family:"Shippori Mincho",serif;font-size:18px}
+#peek small{display:block;color:var(--hi);font-size:13px}
+#peek p{margin:2px 0 0;font-size:14px}
+header{position:fixed;z-index:8;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px max(4vw,16px);pointer-events:none;background:linear-gradient(180deg,rgba(5,7,15,.75),transparent);transition:opacity .4s}
+header>*{pointer-events:auto}
+header h1{font-size:clamp(24px,3vw,36px);line-height:1.1;text-shadow:0 2px 16px #000}
+header h1 small{display:block;font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-top:6px;letter-spacing:.1em}
+.how{margin:8px 0 0;font-size:13px;color:var(--hi);letter-spacing:.2em;text-shadow:0 1px 8px #000}
+footer.gfoot{position:fixed;z-index:7;left:0;right:0;bottom:3px;padding:0 12px;text-align:center;color:var(--sub);font-size:10px;line-height:1.3;opacity:.7;pointer-events:none;text-shadow:0 0 4px #000}
+footer.gfoot small{font-size:10px}
+body.busy footer.gfoot{opacity:0}
+body.busy header{opacity:0}
+#load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--ai);color:var(--sub);font:500 14px "Shippori Mincho",serif;letter-spacing:.4em;transition:opacity 1.2s}
+#load.off{opacity:0;pointer-events:none}
+#load>div{display:grid;justify-items:center;gap:18px}
+#load i{display:block;width:140px;height:1px;background:rgba(239,233,223,.12);overflow:hidden;border-radius:1px}
+#load b{display:block;height:100%;width:0;background:linear-gradient(90deg,transparent,var(--hi));box-shadow:0 0 8px var(--hi);transition:width .5s ease-out}
+#ov{position:fixed;inset:0;z-index:35;background:#000;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#ov.on{opacity:1;visibility:visible;transition:opacity .5s}
+#ov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px);transform:scale(1.18);transition:filter 1.1s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#ov.on video{filter:blur(0);transform:scale(1)}
+#ov.on.leaving video{filter:blur(22px);transform:scale(1.18);transition:filter .4s ease-in,transform .45s ease-in}
+#ov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 50%,rgba(5,7,15,.85));pointer-events:none}
+#ov .txt{position:absolute;z-index:2;left:max(6vw,16px);right:max(6vw,16px);bottom:max(8vh,32px);max-width:620px;opacity:0;transform:translateY(16px);transition:opacity 1s .7s,transform 1s .7s}
+#ov.on .txt{opacity:1;transform:none}
+#ov.leaving .txt{opacity:0;transition:opacity .25s}
+#ov h3{font-size:clamp(40px,7vw,84px);line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+#ov .time{color:var(--hi);font-size:15px;margin:8px 0 4px}
+#ov.ice .time{color:var(--ice)}
+#ov p{margin:4px 0;font-size:clamp(16px,1.8vw,19px);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+#ov .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#ov .go a{display:inline-block;min-height:40px;padding:8px 20px;border:1px solid rgba(233,162,90,.7);border-radius:999px;background:rgba(5,7,15,.45);color:var(--ink);text-decoration:none;font-size:14px}
+#ov .go a:hover,#ov .go a:focus-visible{background:rgba(233,162,90,.2);outline:none}
+.btn{display:inline-block;min-height:44px;padding:10px 24px;border:1px solid rgba(233,162,90,.7);border-radius:999px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:rgba(233,162,90,.2);outline:none}
+#ov .nx{margin-top:16px}
+#ov .x{position:absolute;z-index:3;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer}
+#eras{position:fixed;z-index:8;left:50%;bottom:calc(max(3vh,16px) + 10px);transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(5,7,15,.6);border:1px solid rgba(233,162,90,.25);backdrop-filter:blur(8px);transition:opacity .4s;max-width:calc(100vw - 24px);overflow-x:auto}
+#eras button{flex:none;min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:none;color:var(--sub);font:500 14px "Shippori Mincho",serif;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+#eras button:disabled{opacity:.35;cursor:default}
+#eras button.on{background:rgba(233,162,90,.22);color:var(--ink)}
+#eras button:not(:disabled):not(.on):hover{color:var(--ink)}
+body.busy #eras{opacity:0;pointer-events:none}
+#eracap{position:fixed;z-index:8;left:max(4vw,16px);bottom:calc(max(3vh,16px) + 74px);max-width:440px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s;pointer-events:none}
+#eracap.on{opacity:1;transform:none}
+#erayr{position:fixed;z-index:9;left:50%;top:22%;transform:translate(-50%,-50%) scale(.96);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .9s cubic-bezier(.2,.7,.2,1)}
+#erayr.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#erayr small{display:block;font:500 clamp(13px,1.4vw,16px)/1 "Shippori Mincho",serif;letter-spacing:.5em;color:var(--hi);margin-bottom:10px;text-shadow:0 2px 12px #000}
+#erayr b{display:block;font:700 clamp(54px,9vw,120px)/1 "Shippori Mincho",serif;letter-spacing:.04em;color:#fff6e6;text-shadow:0 0 30px rgba(233,162,90,.55),0 4px 30px #000;font-variant-numeric:tabular-nums}
+#erayr em{display:block;font:700 clamp(22px,3vw,36px)/1.3 "Shippori Mincho",serif;font-style:normal;margin-top:12px;letter-spacing:.2em;text-shadow:0 2px 16px #000}
+#eracap h2{font:700 clamp(26px,3vw,38px)/1.2 "Shippori Mincho",serif;margin:0;text-shadow:0 2px 16px #000}
+#eracap small{display:block;color:var(--hi);font-size:14px;margin:4px 0}
+#eracap p{margin:0;font-size:15px;text-shadow:0 1px 8px #000}
+#eracap .w{color:rgba(239,233,223,.14);transition:color .45s}
+#eracap .w.on{color:var(--ink)}
+#eracap .more{display:none;pointer-events:auto;margin-top:6px;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);background:rgba(5,7,15,.6);color:var(--ink);border-radius:999px;padding:3px 14px;font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:700px){#eracap{right:16px}#eracap .rest{display:none}#eracap.open .rest{display:inline}#eracap .more{display:inline-block}#eracap.open .more{display:none}}
+#labels .pin,#labels .lb{transition:opacity .6s}
+#labels .pin.off{opacity:0;pointer-events:none}
+@media(max-width:700px){.pin.lo i{opacity:0}.pin.lo span{position:absolute;top:100%;margin-top:2px}.lb{font-size:13px;letter-spacing:.3em}.lb.sm{font-size:11px;letter-spacing:.25em}#eras button{padding:6px 12px;font-size:13px}#peek{display:none}.pin i{height:24px}#eras{bottom:calc(max(3vh,16px) + 26px)}#eracap{bottom:calc(max(3vh,16px) + 82px)}}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(7,10,24,.5)}.gnav a:hover,.gnav a:focus-visible{background:color-mix(in srgb,var(--hi) 22%,rgba(7,10,24,.5));outline:none}.gnav a[aria-current]{background:color-mix(in srgb,var(--hi) 30%,rgba(7,10,24,.6));border-color:var(--hi)}a.home{color:inherit;text-decoration:none}@media(max-width:600px){.gnav{gap:4px}.gnav a{padding:4px 9px;font-size:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"./v/lib/three.module.js"}}</script>
+</head>
+<body>
+<div id="load"><div><span>星を見下ろす</span><i><b id="loadbar"></b></i></div></div>
+
+<header><div><a class="home" href="index.html"><h1>世界地図<small>ミーヴェラ</small></h1></a><p class="how">灯をえらぶと、その地へ降りる</p></div><nav class="gnav" aria-label="サイト"><a href="map.html" aria-current="page">世界地図</a><a href="timeline.html">年表</a><a href="gods.html">十二柱と暦</a><a href="races.html">民</a><a href="index.html#works">作品</a></nav></header>
+<footer class="gfoot">ミーヴェラ　<small>© 2026 Mievela　映像と絵は、生成AIを使って作っています。　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>
+<canvas id="gl" aria-label="ミーヴェラの世界の立体地図"></canvas>
+<div id="labels"></div>
+<div id="peek"></div>
+<nav id="eras" aria-label="時代"></nav>
+<div id="eracap" aria-live="polite"></div>
+<div id="erayr" aria-hidden="true"><small>ガヴァール暦</small><b>7038</b><em></em></div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="地方の動画"><video id="ovv" muted loop playsinline></video><button class="x" id="ovx" aria-label="地図へもどる">×</button><div class="txt" id="ovt"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from './v/lib/postprocessing/EffectComposer.js';
+import {RenderPass} from './v/lib/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from './v/lib/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from './v/lib/postprocessing/ShaderPass.js';
+import {OutputPass} from './v/lib/postprocessing/OutputPass.js';
+
+const MW=1536,MH=1024,SX=30,SZ=20,HS=1.0;
+const R=[
+ {id:'gavar',n:'ガヴァール',s:'人のゆりかご',x:693,y:600,p:'どの国の土地でもない、やせた平原。千火の夜、空を渡った火は平原の湖に落ちて消え、竜の神クルシェドラもまた、この地に墜ちた。いま、沈んだ都のくぼみには、だれも入らない。'},
+ {id:'brimar',n:'ブリマール',s:'海の国',g:4,rc:['r4','ハーヴォル'],x:666,y:824,p:'船大工と船乗りの国。その造船所では、今日も新しい船の竜骨が組まれてゆく。千火の夜に焼けた港にも、槌の音が戻りはじめた。'},
+ {id:'fonselve',n:'フォンセルヴ',s:'森の国',g:2,rc:['r2','セルヴァン'],x:907,y:577,p:'<ruby>翠帳<rt>すいちょう</rt></ruby>の森。災いを逃れ来た者を、白木の家々が迎え入れる。'},
+ {id:'kadakara',n:'カダカラ',s:'商いの国',g:6,rc:['r3','ポポリカ'],x:373,y:625,p:'大河ニヴァラの中洲に栄える都。川べに朝の霧が立ちこめ、人々は水の増え引きを読んで暮らす。'},
+ {id:'borvald',n:'ボルヴァルド',s:'高地の国',g:10,rc:['r4','ハーヴォル'],x:352,y:460,p:'吹雪の高地に連なる、雪の谷々。谷の人々は竜の荒れ地のふちに立ち、竜と交わした古い約束の言葉を守り続けてきた。人が死ねば、送り火の神に祈り、地の下のいのちの潮へ帰る命を見送る。'},
+ {id:'fornas',n:'フォルナス',s:'帝国の都',x:613,y:273,p:'鉄と石の、凍てつく都。炉の塔は家々へ暖めを送り、夜の通りには色の無い白い灯がともる。この都でも、従えた国々でも、神に祈る事は禁じられている。',ice:1},
+ {id:'daurahat',n:'ダウラハト',g:8,gd:'雷槌の神 <ruby>雷砕<rt>らいさい</rt></ruby>のトルゴズ',x:590,y:368,p:'アクイロスへ続く、細い陸の上の国。乾いた風の下、古い石の土手道が、塩の沼を北へ渡る。同盟の見張りの国だった地に、いまは町ごとに帝国のとりでが立ち、その門の前に白い灯がともる。'},
+ {id:'letorian',n:'レトリアン',s:'知恵の国',g:6,gd:'川と知恵の神 <ruby>叡灯<rt>えいとう</rt></ruby>のカリゾン',rc:['r2','セルヴァン'],x:182,y:572,p:'ニヴァラの河口の沖に浮かぶ、二つの島。強い風が霧を払うと、入り江から草の斜面へ、低く長い石の学び舎と書庫の棟が現れる。ここで写された書き物は、船に積まれて同盟の国々へ渡る。'},
+ {id:'kakura',n:'カクラ',g:7,gd:'星と正義の神 <ruby>天狼<rt>てんろう</rt></ruby>のセタレア',x:1345,y:680,p:'大河ギンカンが流れる、米と絹の国。雨が降るたび、水田は一面に空を映す。千火の夜、東の海べにある帝国のとりでが焼けたのを見て、人々は立ち上がり、そして敗れた。'},
+ {id:'nartal',n:'ナルタル',s:'草原',g:11,gh:'草原の部族の神',gd:'太陽の神 <ruby>穹廬<rt>きゅうろ</rt></ruby>のロシャナ',x:1290,y:500,p:'強い風の渡る、アウソラの大草原。草の波の上を、雲の影が走ってゆく。部族は馬とともに移り住み、年に一度、古い都の泉に集まる。'},
+ {id:'kakiwa',n:'カキワ',s:'閉じた島の国',g:0,gd:'時の神 <ruby>刻暦<rt>こくれき</rt></ruby>のクロンダール',x:1444,y:730,p:'アウソラの東の海に浮かぶ島。季節の風を待つ港に、暦の定める年の船だけが帆をおろす。帝国の使いは、この国へは入れない。'},
+ {id:'henua',n:'ヘヌア',s:'島々の小さな国々',g:5,gd:['海の神 <ruby>環海<rt>かんかい</rt></ruby>のダリーゼ','実りの神 <ruby>瑞種<rt>ずいしゅ</rt></ruby>のネハリア'],rc:['r3','ポポリカ'],x:836,y:893,p:'瑠璃海に散らばる、長のいる七つの島。向きを変える風が、にわか雨を連れて島から島へ渡ってゆく。海を渡った長の島は海の神に、畑を開いた長の島は実りの神に、祈る。'},
+ {id:'vaihoro',n:'ヴァイホロ',s:'南の島の国',g:5,gd:'海の神 <ruby>越海<rt>えっかい</rt></ruby>のダリーゼ',rc:['r3','ポポリカ'],x:1200,y:895,p:'ブリマールよりさらに遠い南東の、熱波と雨の島の国。南の海の商いの通り道で、どの船も通す。帝国の船も、この港に寄る。'},
+
+ {id:'e_hajimari_gavar',era:'hajimari',n:'ガヴァール',s:'人のゆりかご',x:693,y:600,p:'人はこの地から世界へ歩み出したと伝わる。泉のほとりにだけ緑がひらけ、村の灯がともる。'},
+ {id:'e_inori_gavar',era:'inori',n:'ガヴァール',s:'聖地',x:693,y:600,p:'あらゆる国の巡礼者が目指した地。丘ごとに、見張りの火が燃える。'},
+ {id:'e_inori_kadakara',era:'inori',n:'カダカラ',s:'商いの国',g:6,x:373,y:625,p:'雨の季には満ち、乾く季には引く大河。その中洲で、人々は古くから川と知恵の神に祈りを捧げてきた。'},
+ {id:'e_kiko_kunabros',era:'kiko',n:'クナブロス',s:'インドゥペラの都',x:693,y:600,p:'金の麦の輪に抱かれた、白き城壁の都。夜を迎えても、<ruby>機煌<rt>フルゴル</rt></ruby>の白き光は消えることがない。',ice:1},
+ {id:'e_teikoku_sunken',era:'teikoku',n:'沈んだ都の跡',s:'近づいてはならない地',x:693,y:600,p:'地の底へ沈んだ、古い都のくぼみ。人は「知を求めたから落ちた」と語り、近づこうとしない。'},
+ {id:'e_teikoku_gokugoku',era:'teikoku',n:'機煌獄',s:'アクイロスの南の岬',x:610,y:285,p:'帝国がこの岬に建て、火を噴く「燃える水」を作った所。岬の火は雲に映り、夜ごと空を白く染めた。その光は、三つの大陸のどこからでも見えたという。',ice:1}
+];
+const HASV=new Set(['gavar','brimar','fonselve','kadakara','borvald','fornas','daurahat','letorian','kakura','nartal','kakiwa','henua','vaihoro','e_hajimari_gavar','e_inori_gavar','e_inori_kadakara','e_kiko_kunabros','e_teikoku_sunken','e_teikoku_gokugoku']);
+const GODS={2:'月と愛の神 <ruby>翠帳<rt>すいちょう</rt></ruby>のデルマーネ',4:'匠の神 <ruby>竜骨<rt>りゅうこつ</rt></ruby>のアフザーク',6:'川と知恵の神 <ruby>天秤<rt>てんびん</rt></ruby>のカリゾン',10:'誓いと送り火の神 <ruby>竜約<rt>りゅうやく</rt></ruby>のソグマド'};
+const LO=new Set(['fonselve','letorian','kakiwa','fornas']);
+const NAMES=[['アクイロス',1000,235],['カルドーラ',430,770],['アウソラ',1150,565],['瑠璃海',720,945,1]];
+const $=id=>document.getElementById(id);
+const phone=innerWidth<=700, slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+
+const canvas=$('gl');
+const ren=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+ren.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:1.75));
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x05070f);
+scene.fog=new THREE.FogExp2(0x05070f,0.016);
+const cam=new THREE.PerspectiveCamera(phone?50:38,innerWidth/innerHeight,0.05,200);
+
+const tl=new THREE.TextureLoader();
+
+const LB=$('loadbar'),LG={};const lbSet=()=>{let d=0,a=0;for(const k in LG){d+=LG[k][0];a+=LG[k][1]||0}LB.style.width=(a?Math.min(1,d/a)*90:0)+'%'};
+async function fetchURL(u){try{const r=await fetch(u);const n=+r.headers.get('content-length')||0;LG[u]=[0,n];
+ if(!r.body||!n){const b=await r.blob();LG[u]=[1,1];lbSet();return URL.createObjectURL(b)}
+ const rd=r.body.getReader(),ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);LG[u][0]+=value.length;lbSet()}
+ return URL.createObjectURL(new Blob(ch))}catch(e){LG[u]=[1,1];lbSet();return u}}
+const load=u=>fetchURL(u).then(s=>new Promise(f=>tl.load(s,t=>f(t))));
+const [tCol,tH,tN,tE,tW,tM]=await Promise.all(['v/col.jpg','v/h.png','v/n.png','v/e.png','v/w.png','v/mist.png'].map(load));
+tCol.colorSpace=THREE.SRGBColorSpace;tE.colorSpace=THREE.SRGBColorSpace;
+for(const t of [tCol,tN,tE])t.anisotropy=ren.capabilities.getMaxAnisotropy();
+tW.wrapS=tW.wrapT=THREE.RepeatWrapping;tM.wrapS=tM.wrapT=THREE.RepeatWrapping;
+
+
+const hc=document.createElement('canvas');hc.width=tH.image.width;hc.height=tH.image.height;
+const hx=hc.getContext('2d',{willReadFrequently:true});hx.drawImage(tH.image,0,0);
+const hd=hx.getImageData(0,0,hc.width,hc.height).data;
+function hAt(u,v){const x=Math.min(hc.width-1,Math.max(0,Math.round(u*(hc.width-1)))),y=Math.min(hc.height-1,Math.max(0,Math.round((1-v)*(hc.height-1))));return hd[(y*hc.width+x)*4]/255*HS}
+function wp(px,py,lift=0){const u=px/MW,v=1-py/MH;return new THREE.Vector3((u-.5)*SX,hAt(u,v)+lift,(py/MH-.5)*SZ)}
+
+
+const U={tCol:{value:tCol},tH:{value:tH},tN:{value:tN},tE:{value:tE},tColB:{value:tCol},tHB:{value:tH},tNB:{value:tN},tEB:{value:tE},uMix:{value:0},uR:{value:-1},uC:{value:new THREE.Vector2(.451,.47)},uEdge:{value:0},tW:{value:tW},tM:{value:tM},
+ uT:{value:0},uHS:{value:HS},uMoon:{value:new THREE.Vector3(-.55,.62,-.56).normalize()},
+ fogColor:{value:scene.fog.color},fogDensity:{value:scene.fog.density}};
+const seg=phone?[512,341]:[1024,683];
+const geo=new THREE.PlaneGeometry(SX,SZ,seg[0],seg[1]);geo.rotateX(-Math.PI/2);
+const mat=new THREE.ShaderMaterial({uniforms:U,fog:true,
+vertexShader:`
+uniform sampler2D tH,tHB;uniform float uHS,uMix,uR,uEdge;uniform vec2 uC;
+varying vec2 vUv;varying vec3 vW;
+#include <fog_pars_vertex>
+float wipe(vec2 q){return clamp((uR-length((q-uC)*vec2(1.5,1.)))/.05,0.,1.);}
+void main(){vUv=uv;float m=max(uMix,wipe(uv));float h=mix(texture2D(tH,uv).r,texture2D(tHB,uv).r,m);vec3 p=position;p.y+=h*uHS;
+ float dd=uR-length((uv-uC)*vec2(1.5,1.));p.y+=exp(-dd*dd/.0012)*.35*uEdge;
+ vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
+ #include <fog_vertex>
+}`,
+fragmentShader:`
+uniform sampler2D tCol,tH,tN,tE,tW,tM,tColB,tHB,tNB,tEB;uniform float uT,uMix,uR,uEdge;uniform vec2 uC;uniform vec3 uMoon;
+varying vec2 vUv;varying vec3 vW;
+#include <fog_pars_fragment>
+float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+void main(){
+ float rd=uR-length((vUv-uC)*vec2(1.5,1.));float mw=max(uMix,clamp(rd/.05,0.,1.));
+ vec3 col=mix(texture2D(tCol,vUv).rgb,texture2D(tColB,vUv).rgb,mw);
+ float h=mix(texture2D(tH,vUv).r,texture2D(tHB,vUv).r,mw);
+ vec3 nt=mix(texture2D(tN,vUv).rgb,texture2D(tNB,vUv).rgb,mw)*2.-1.;
+ vec3 N=normalize(vec3(nt.r*1.6,nt.b,-nt.g*1.6));
+ float sea=1.-smoothstep(.004,.03,h);
+ float cs=texture2D(tM,vUv*vec2(1.2,.9)+vec2(uT*.004,uT*.0015)).a;
+ float shade=1.-smoothstep(.25,.9,cs)*.35;
+ float dif=max(dot(N,uMoon),0.);
+ vec3 land=col*(.32+.95*dif)*shade;
+ land=mix(land,land*vec3(.78,.86,1.15),.35);
+ vec3 V=normalize(cameraPosition-vW);
+ vec2 wu=vUv*vec2(9.,6.);
+ vec3 w1=texture2D(tW,wu+vec2(uT*.012,uT*.007)).rgb*2.-1.;
+ vec3 w2=texture2D(tW,wu*1.7-vec2(uT*.009,-uT*.011)).rgb*2.-1.;
+ vec3 Wn=normalize(vec3((w1.r+w2.r)*.12,1.,-(w1.g+w2.g)*.12));
+ vec3 Hh=normalize(uMoon+V);
+ float sp=pow(max(dot(Wn,Hh),0.),600.)*.9;
+ float fr=pow(1.-max(dot(Wn,V),0.),4.);
+ vec3 water=col*.55*shade+vec3(.06,.10,.20)*fr+vec3(.85,.9,1.)*sp*shade;
+ vec3 c=mix(land,water,sea);
+ vec3 e=mix(texture2D(tE,vUv).rgb,texture2D(tEB,vUv).rgb,mw);
+ float tw=.75+.25*sin(uT*2.3+hash(floor(vUv*700.))*40.);
+ c+=e*e*3.2*tw;
+ float ring=exp(-rd*rd/.00035)*uEdge, glow=exp(-rd*rd/.004)*uEdge;
+ c+=vec3(1.,.72,.36)*(ring*2.2+glow*.35);
+ gl_FragColor=vec4(c,1.);
+ #include <fog_fragment>
+}`});
+scene.add(new THREE.Mesh(geo,mat));
+
+
+const bg=new THREE.BoxGeometry(SX+.5,1.2,SZ+.5);
+const base=new THREE.Mesh(bg,new THREE.MeshStandardMaterial({color:0x0c0f1c,roughness:.6,metalness:.4}));
+base.position.y=-.62;scene.add(base);
+const rim=new THREE.LineSegments(new THREE.EdgesGeometry(bg),new THREE.LineBasicMaterial({color:0xe9a25a,transparent:true,opacity:.35}));
+rim.position.copy(base.position);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0x6b7fb0,0x05070f,.6));
+const moonL=new THREE.DirectionalLight(0xc9d6ff,1.4);moonL.position.set(-12,15,-12);scene.add(moonL);
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(80,60),new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec2 vUv;void main(){float d=length((vUv-.5)*vec2(1.,.75));gl_FragColor=vec4(.09,.12,.22,smoothstep(.45,.08,d)*.55);}`}));
+glow.rotation.x=-Math.PI/2;glow.position.y=-1.25;scene.add(glow);
+
+
+for(let i=0;i<2;i++){
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tM:{value:tM},uT:U.uT,k:{value:i}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tM;uniform float uT,k;varying vec2 vUv;
+  void main(){vec2 q=vUv*vec2(1.2,.9)+vec2(uT*.004*(1.+k*.3),uT*.0015)+k*.37;float a=texture2D(tM,q).a;
+  float edge=smoothstep(0.,.12,vUv.x)*smoothstep(1.,.88,vUv.x)*smoothstep(0.,.12,vUv.y)*smoothstep(1.,.88,vUv.y);
+  a=smoothstep(.25,.9,a);gl_FragColor=vec4(vec3(.78,.82,.92),a*edge*(.16-k*.04));}`});
+ const c=new THREE.Mesh(new THREE.PlaneGeometry(SX*1.1,SZ*1.1),m);c.rotation.x=-Math.PI/2;c.position.y=1.9+i*.55;scene.add(c);
+}
+
+const NP=phone?220:500,pg=new THREE.BufferGeometry(),pp=new Float32Array(NP*3);
+for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*SX;pp[i*3+1]=Math.random()*5+.4;pp[i*3+2]=(Math.random()-.5)*SZ}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd9a0,size:.05,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending})));
+
+
+const comp=new EffectComposer(ren);
+comp.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.75,.55,.62);comp.addPass(bloom);
+const zb=new ShaderPass({uniforms:{tDiffuse:{value:null},uC:{value:new THREE.Vector2(.5,.5)},uS:{value:0},uD:{value:0}},
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 uC;uniform float uS,uD;varying vec2 vUv;
+ void main(){vec2 d=(vUv-uC);vec4 s=vec4(0.);float t=0.;
+  for(int i=0;i<24;i++){float f=float(i)/23.;float w=1.-f*.6;s+=texture2D(tDiffuse,vUv-d*uS*f)*w;t+=w;}
+  vec4 c=s/t;c.rgb*=1.-uD;
+  float v=length((vUv-.5)*vec2(1.,.8));c.rgb*=mix(1.,smoothstep(.95,.3,v),.55);
+  gl_FragColor=c;}`});
+comp.addPass(zb);comp.addPass(new OutputPass());
+
+
+const center=new THREE.Vector3(0,0,1.2);
+const home={dist:phone?36:27,pitch:.98};
+const camS={target:center.clone(),dist:home.dist,pitch:home.pitch,yaw:0};
+let mx=0,my=0,mode='idle';
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const sway=t=>Math.sin(t*.06)*.1+mx*.12;
+function placeCam(t){
+ const yaw=camS.yaw+(mode==='idle'?sway(t):0),pitch=camS.pitch+(mode==='idle'?my*.06:0),d=camS.dist;
+ cam.position.set(camS.target.x+Math.sin(yaw)*Math.cos(pitch)*d,camS.target.y+Math.sin(pitch)*d,camS.target.z+Math.cos(yaw)*Math.cos(pitch)*d);
+ cam.lookAt(camS.target);
+}
+
+
+const labels=$('labels'),tags=[];
+NAMES.forEach(([n,x,y,sm])=>{const el=document.createElement('span');el.className='lb'+(sm?' sm':'');el.textContent=n;labels.appendChild(el);tags.push({el,p:wp(x,y,.35)})});
+R.forEach((r,i)=>{r.era=r.era||'';const el=document.createElement('button');el.className='pin'+(r.ice?' ice':'')+(LO.has(r.id)?' lo':'');el.dataset.i=i;el.innerHTML=`<span>${r.n}</span><i></i><b></b>`;labels.appendChild(el);r.el=el;r.w=wp(r.x,r.y);tags.push({el,p:r.w,pin:1})});
+function setPins(k){R.forEach(r=>r.el.classList.toggle('off',k===null||r.era!==k||!HASV.has(r.id)))}
+setPins('');
+const tmp=new THREE.Vector3();
+function placeTags(){for(const g of tags){tmp.copy(g.p).project(cam);const x=(tmp.x*.5+.5)*innerWidth,y=(-tmp.y*.5+.5)*innerHeight;
+ g.el.style.transform=g.pin?`translate(${x}px,${y}px) translate(-50%,calc(-100% + 6px))`:`translate(${x}px,${y}px) translate(-50%,-50%)`;}}
+
+
+const clock=new THREE.Clock();let running=true;
+function frame(){
+ if(!running)return;
+ const t=clock.getElapsedTime();U.uT.value=t;
+ const a=pg.attributes.position.array;for(let i=0;i<NP;i++){a[i*3+1]+=.002;if(a[i*3+1]>5.5)a[i*3+1]=.4;a[i*3]+=Math.sin(t*.3+i)*.0015}
+ pg.attributes.position.needsUpdate=true;
+ placeCam(t);placeTags();comp.render();requestAnimationFrame(frame);
+}
+function resize(){ren.setSize(innerWidth,innerHeight,false);comp.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+
+function tween(ms,fn,ease=x=>x){return new Promise(done=>{const s=performance.now();(function step(){const k=Math.min(1,(performance.now()-s)/(slow?1:ms));fn(ease(k));k<1?requestAnimationFrame(step):done()})()})}
+const easeIn=k=>k*k*k, easeOut=k=>1-Math.pow(1-k,3), easeInOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const wait=ms=>new Promise(f=>setTimeout(f,slow?0:ms));
+
+frame();
+
+const SHOT=/^#shot/.test(location.hash);
+LB.style.width='100%';setTimeout(()=>$('load').classList.add('off'),350);
+if(!SHOT){camS.dist=home.dist*1.6;camS.pitch=1.3;
+tween(2600,k=>{camS.dist=home.dist*(1.6-.6*k);camS.pitch=1.3-(1.3-home.pitch)*k},easeOut);}
+
+
+const ERAS=[
+ {k:'hajimari',yr:1,n:'はじまりの時代',p:'神々は世界を作り終え、人に火と田畑と祈り方を教えて去ったと伝わる。緑は祈りの場のまわりにだけ芽吹き、そのあいだには荒れ地と獣の地が広がっていた。'},
+ {k:'inori',yr:2400,n:'祈りの時代',p:'国々がそれぞれの守り神を戴いた、長き時代。緑はかつてないほど広がり、祈れば赦されると、人々は信じていた。'},
+ {k:'kiko',yr:3100,n:'機煌の時代',y:'',p:'聖地は、機煌の国インドゥペラの都クナブロスとなった。神に頼らぬその力が、世界の多くを従えた。'},
+ {k:'osore',yr:4900,n:'記録の残っていない六百年',p:'都が沈んでのちの、六百年。'},
+ {k:'teikoku',yr:6968,n:'帝国デベラトール',p:'貧しき国々がひとつとなり、帝国デベラトールが興った。神々との縁を断ち、仮面の皇帝のもとで、いくつもの国を従えている。'},
+ {k:'',yr:7038,n:'いま',p:''}
+];
+const have=new Set(['','hajimari','inori','kiko','osore','teikoku']);
+const eras=$('eras'),cap=$('eracap'),yr=$('erayr');let eraNow='',texCache={'':{c:tCol,h:tH,n:tN,e:tE}};
+const OWNH=new Set(['hajimari','inori','kiko','osore','teikoku']);
+async function eraTex(k){if(texCache[k])return texCache[k];
+ const [c,h,n,e]=await Promise.all([`v/col_${k}.jpg`,`v/h${OWNH.has(k)?'_'+k:''}.png`,`v/n${OWNH.has(k)?'_'+k:''}.png`,`v/e_${k}.png`].map(load));
+ c.colorSpace=THREE.SRGBColorSpace;e.colorSpace=THREE.SRGBColorSpace;for(const t of [c,n,e])t.anisotropy=ren.capabilities.getMaxAnisotropy();
+ return texCache[k]={c,h,n,e};}
+eras.innerHTML=ERAS.map(e=>`<button data-k="${e.k}"${e.k===''?' class="on"':''}${have.has(e.k)?'':' disabled'}>${e.n}</button>`).join('');
+eras.scrollLeft=eras.scrollWidth;
+let eraBusy=false,capRun=0;
+
+function showCap(E){
+ const run=++capRun,ss=E.p.match(/[^。]+。?/g)||[E.p];
+ const wrap=x=>[...x].map(c=>`<span class="w">${c}</span>`).join('');
+ cap.classList.remove('open');
+ cap.innerHTML=`<h2>${E.n}</h2>${E.y?`<small>${E.y}</small>`:''}<p>${ss.map((x,j)=>`<span class="${j?'s rest':'s'}">${wrap(x)}</span>`).join('')}</p>${ss.length>1?'<button class="more" aria-expanded="false">つづき ▼</button>':''}`;
+ cap.classList.add('on');
+ const ws=[...cap.querySelectorAll('.w')];let i=0,wait=false;
+
+ const step=()=>{if(run!==capRun||i>=ws.length)return;const w=ws[i];
+  if(!w.offsetParent){wait=true;return}
+  i++;w.classList.add('on');setTimeout(step,w.textContent==='。'?420:42)};
+ const mb=cap.querySelector('.more');if(mb)mb.onclick=()=>{cap.classList.add('open');mb.setAttribute('aria-expanded','true');if(wait){wait=false;setTimeout(step,200)}};
+ if(slow){ws.forEach(w=>w.classList.add('on'));return}
+ setTimeout(step,300);
+}
+eras.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b||b.disabled||eraBusy||mode!=='idle')return;const k=b.dataset.k;if(k===eraNow)return;
+ eraBusy=true;[...eras.children].forEach(x=>x.classList.toggle('on',x===b));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+ const A=texCache[eraNow],B=await eraTex(k);
+ U.tCol.value=A.c;U.tH.value=A.h;U.tN.value=A.n;U.tE.value=A.e;U.tColB.value=B.c;U.tHB.value=B.h;U.tNB.value=B.n;U.tEB.value=B.e;U.uMix.value=0;
+ cap.classList.remove('on');capRun++;setPins(null);document.body.classList.toggle('past',k!=='');
+ const E0=ERAS.find(e=>e.k===eraNow),E1=ERAS.find(e=>e.k===k),yb=yr.querySelector('b');
+ yr.querySelector('em').textContent=E1.n;yb.textContent=E0.yr;yr.classList.add('on');
+ const d0=camS.dist,p0=camS.pitch;tmp.copy(wp(693,600)).project(cam);zb.uniforms.uC.value.set(tmp.x*.5+.5,tmp.y*.5+.5);
+ await tween(1500,x=>{const e=easeInOut(x);U.uR.value=-.05+e*1.25;U.uEdge.value=Math.sin(Math.PI*Math.min(1,x*1.15));
+  const b=Math.sin(Math.PI*x);camS.dist=d0*(1+.12*b);camS.pitch=p0+.06*b;zb.uniforms.uS.value=.12*b*b;
+  yb.textContent=Math.round(E0.yr+(E1.yr-E0.yr)*easeOut(Math.min(1,x*1.2)));});
+ U.uR.value=-1;U.uEdge.value=0;zb.uniforms.uS.value=0;camS.dist=d0;camS.pitch=p0;yb.textContent=E1.yr;
+ setTimeout(()=>yr.classList.remove('on'),900);
+ U.tCol.value=B.c;U.tH.value=B.h;U.tN.value=B.n;U.tE.value=B.e;U.uMix.value=0;eraNow=k;setPins(k);
+ const E=ERAS.find(e=>e.k===k);
+ if(k&&E.p)showCap(E);
+ eraBusy=false;});
+
+
+const peek=$('peek');
+labels.addEventListener('pointerover',e=>{const b=e.target.closest('.pin');if(!b||mode!=='idle')return;
+ const r=R[b.dataset.i],rc=b.getBoundingClientRect();
+ peek.innerHTML=`<video src="v/${r.id}.mp4#t=1.5" poster="v/${r.id}.jpg" muted autoplay loop playsinline></video><div><b>${r.n}</b>${r.s?`<small>${r.s}</small>`:''}<p>${(r.p.match(/^[^。]*。/)||[r.p])[0]}</p></div>`;
+ const x=Math.min(innerWidth-300,Math.max(12,rc.left-120)),y=rc.top>innerHeight*.55?rc.top-260:rc.bottom+12;
+ peek.style.left=x+'px';peek.style.top=y+'px';peek.classList.add('on')});
+labels.addEventListener('pointerout',()=>{peek.classList.remove('on');const v=peek.querySelector('video');if(v)v.pause()});
+
+
+const ov=$('ov'),ovv=$('ovv'),ovt=$('ovt');let cur=-1;
+function nextOf(i){const L=R.map((r,j)=>j).filter(j=>R[j].era===R[i].era&&HASV.has(R[j].id));return L[(L.indexOf(i)+1)%L.length]}
+function fill(i){const r=R[i],ni=nextOf(i),nx=R[ni];ov.classList.toggle('ice',!!r.ice);
+ const meta=[r.s,r.g!=null?(r.gh||'守り神')+'　'+[].concat(r.gd||GODS[r.g]).join('、'):'',r.rc?'民　'+r.rc[1]:''].filter(Boolean).join('　・　');
+ const go=(r.rc?`<a href="races.html#${r.rc[0]}">この地の民へ</a>`:'')+(r.g!=null?`<a href="gods.html#m${r.g+1}">十二柱と暦へ</a>`:'');
+ ovt.innerHTML=`<h3>${r.n}</h3><div class="time">${meta}</div><p>${r.p}</p>${go?`<div class="go">${go}</div>`:''}${ni!==i?`<button class="btn nx" id="ovn">次は ${nx.n} →</button>`:''}`;
+ if($('ovn'))$('ovn').onclick=nextR;}
+function blurCenter(){tmp.copy(camS.target).project(cam);zb.uniforms.uC.value.set(tmp.x*.5+.5,tmp.y*.5+.5)}
+
+function inPose(t0,d0,p0,to,k){
+ if(k<.35){const a=easeInOut(k/.35);camS.target.lerpVectors(t0,to,a*.6);camS.dist=d0*(1-.3*a);camS.pitch=p0+.12*a;zb.uniforms.uS.value=0;zb.uniforms.uD.value=0;}
+ else{const x=(k-.35)/.65,a=x*x*(1.6-.6*x),t1=new THREE.Vector3().lerpVectors(t0,to,.6),d1=d0*.7;
+  camS.target.lerpVectors(t1,to,Math.min(1,a*1.5));camS.dist=d1*Math.pow(.6/d1,a);camS.pitch=p0+.12+.22*a;
+  const b=Math.max(0,(x-.55)/.45);blurCenter();zb.uniforms.uS.value=b*b*.5;zb.uniforms.uD.value=b*b*b*.25;}
+}
+async function openR(i){
+ if(mode!=='idle')return;mode='in';cur=i;const r=R[i];peek.classList.remove('on');document.body.classList.add('busy');
+ fill(i);ovv.src=`v/${r.id}.mp4`;ovv.preload='auto';
+ ovv.addEventListener('loadedmetadata',()=>{ovv.currentTime=1.5;ovv.play().catch(()=>{})},{once:true});
+ const t0=camS.target.clone(),d0=camS.dist,p0=camS.pitch;
+ camS.yaw+=sway(clock.getElapsedTime());
+ const to=r.w.clone(),T=2300;
+ await tween(T,k=>{inPose(t0,d0,p0,to,k);if(k>.82&&!ov.classList.contains('on')){ovv.play().catch(()=>{});ov.classList.add('on')}});
+ await wait(500);running=false;mode='open';
+}
+async function closeR(){
+ if(mode!=='open')return;mode='out';
+ ov.classList.add('leaving');
+ running=true;frame();
+ await wait(380);
+ ov.classList.remove('on','leaving');ovv.pause();
+ const t1=camS.target.clone(),d1=camS.dist,p1=camS.pitch,y1=camS.yaw;
+ await tween(1800,k=>{camS.target.lerpVectors(t1,center,k);camS.dist=d1*Math.pow(home.dist/d1,k);camS.pitch=p1+(home.pitch-p1)*k;
+  camS.yaw=y1*(1-k);blurCenter();zb.uniforms.uS.value=Math.pow(1-k,2.2)*.55;zb.uniforms.uD.value=Math.pow(1-k,3)*.25},easeOut);
+ zb.uniforms.uS.value=0;zb.uniforms.uD.value=0;document.body.classList.remove('busy');mode='idle';
+}
+async function nextR(){
+ if(mode!=='open')return;mode='next';const j=nextOf(cur);cur=j;
+ ov.classList.add('leaving');await wait(420);
+ fill(j);ovv.src=`v/${R[j].id}.mp4`;await new Promise(f=>{if(ovv.readyState>=3)f();else ovv.addEventListener('canplay',()=>f(),{once:true})});
+ ovv.currentTime=1.5;ovv.play().catch(()=>{});
+ camS.target.copy(R[j].w);
+ ov.classList.remove('leaving');mode='open';
+}
+labels.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)openR(+b.dataset.i)});
+$('ovx').onclick=closeR;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeR()});
+const qg=location.hash.match(/^#go-([a-z]+)$/);
+if(qg){const t=setInterval(()=>{const b=eras.querySelector(`button[data-k="${qg[1]}"]`);if(b&&mode==='idle'&&!eraBusy){clearInterval(t);setTimeout(()=>b.click(),900)}},300)}
+const qe=location.hash.match(/^#era-([a-z]+)$/);if(qe){U.uMix.value=0;eraTex(qe[1]).then(B=>{U.tCol.value=B.c;U.tH.value=B.h;U.tN.value=B.n;U.tE.value=B.e;document.body.classList.add('past');eraNow=qe[1];setPins(qe[1])})}
+const qw=location.hash.match(/^#wipe-([a-z]+)-([\d.]+)$/);
+if(qw){eraTex(qw[1]).then(B=>{U.tColB.value=B.c;U.tHB.value=B.h;U.tNB.value=B.n;U.tEB.value=B.e;const x=+qw[2];U.uR.value=-.05+x*1.25;U.uEdge.value=Math.sin(Math.PI*Math.min(1,x*1.15));yr.querySelector('em').textContent=ERAS.find(e=>e.k===qw[1]).n;yr.querySelector('b').textContent='4120';yr.classList.add('on')})}
+const qo=location.hash.match(/^#open-([a-z_]+)$/),oi=qo?R.findIndex(r=>r.id===qo[1]&&HASV.has(r.id)):-1;
+if(oi>=0){const r=R[oi];const go=()=>setTimeout(()=>openR(oi),SHOT?0:2800);
+ if(r.era){eraTex(r.era).then(B=>{U.uMix.value=0;U.tCol.value=B.c;U.tH.value=B.h;U.tN.value=B.n;U.tE.value=B.e;document.body.classList.toggle('past',true);eraNow=r.era;[...eras.children].forEach(x=>x.classList.toggle('on',x.dataset.k===r.era));setPins(r.era);go()})}
+ else go()}
+const q=location.hash.match(/^#shot(\d)-([\d.]+)$/);
+if(q){setTimeout(()=>{mode='in';document.body.classList.add('busy');inPose(center.clone(),home.dist,home.pitch,R[+q[1]].w.clone(),+q[2])},300)}
+</script>
+</body>
+</html>

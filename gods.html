@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十二柱と暦 ― ミーヴェラ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="十二柱と暦 ― ミーヴェラ">
+<meta property="og:description" content="十二柱の神々が、一年の月をひとつずつ守護する。">
+<meta property="og:image" content="https://mievela.github.io/v/og_gods.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--hi:#e9a25a;--ink:#efe9df;--sub:#a9a39a;--c:#e9a25a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070a18;color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",sans-serif}
+.m{font-family:"Shippori Mincho","Yu Mincho",serif}
+header{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);background:linear-gradient(#070a18e0,#070a1800)}
+header b{font:700 20px "Shippori Mincho",serif;letter-spacing:.06em}
+header small{display:block;font-size:11px;color:var(--sub);letter-spacing:.3em}
+#wheelsec{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:90px max(4vw,20px) 40px;overflow:hidden}
+#wheelsec::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 30% 50%,color-mix(in srgb,var(--c) 18%,transparent),transparent 55%),linear-gradient(90deg,rgba(7,10,24,.55),rgba(7,10,24,.35) 40%,rgba(7,10,24,.82) 62%,rgba(7,10,24,.92));transition:background 1.2s}
+#wheelsec>.wwrap,#wheelsec>.panel{position:relative;z-index:2}
+.mbg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 9s ease}
+.mbg.on{opacity:1;transform:scale(1)}
+.mbg{filter:blur(3px) brightness(.7)}
+#god .pic{width:100%;aspect-ratio:16/9;border-radius:10px;background-size:cover;background-position:center;margin:0 0 16px;box-shadow:0 10px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);animation:picin .9s ease}
+@keyframes picin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel .lead{margin-bottom:1.2em}
+#wheelsec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;background:linear-gradient(transparent,#070a18)}
+.wwrap{position:relative;width:min(40vw,72vh);aspect-ratio:1;justify-self:center}
+#wheel{width:100%;height:100%;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+#wheel .seg path{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.12);stroke-width:1;transition:fill .5s}
+#wheel .seg:hover path{fill:rgba(255,255,255,.08)}
+#wheel .seg.on path{fill:color-mix(in srgb,var(--c) 30%,transparent);stroke:var(--c)}
+#wheel .seg{cursor:pointer}
+#wheel text{fill:var(--ink);font-family:"Shippori Mincho",serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#wheel .kan{font-size:30px;font-weight:700}
+#wheel .no{font-size:13px;fill:var(--sub)}
+#wheel .now{fill:var(--hi);filter:drop-shadow(0 0 6px var(--hi))}
+#wheel .seg.on .kan{fill:#fff6e6}
+.wwrap .core{position:absolute;inset:31%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#0d1430,#070a18);border:1px solid rgba(255,255,255,.12);box-shadow:0 0 60px color-mix(in srgb,var(--c) 35%,transparent);transition:box-shadow 1s}
+.core small{display:block;font-size:12px;color:var(--sub);letter-spacing:.3em}
+.core b{display:block;font:700 clamp(22px,2.6vw,34px)/1.3 "Shippori Mincho",serif}
+.core i{display:block;font-style:normal;font-size:13px;color:var(--c)}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border:9px solid transparent;border-top:13px solid var(--hi)}
+.panel h1{font:700 clamp(24px,2.6vw,36px)/1.35 "Shippori Mincho",serif;margin:0 0 .3em;letter-spacing:.06em}
+.panel .lead{color:var(--sub);margin:0 0 2em}
+#god{min-height:300px;border-left:2px solid var(--c);padding-left:22px;transition:border-color 1s}
+#god .mo{font-size:13px;color:var(--c);letter-spacing:.3em}
+#god h2{font:700 clamp(30px,3.6vw,52px)/1.2 "Shippori Mincho",serif;margin:.15em 0 .1em;letter-spacing:.08em}
+#god .dom{font:500 clamp(17px,1.5vw,21px) "Shippori Mincho",serif;margin:0 0 1em}
+#god dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}
+#god dt{color:var(--sub)}#god dd{margin:0}
+#god .fest{margin-top:16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent)}
+#god .fest b{font-family:"Shippori Mincho",serif;font-size:17px}
+.nav2{display:flex;gap:10px;margin-top:22px}
+.nav2 button{border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px}
+.nav2 button:hover{background:color-mix(in srgb,var(--hi) 22%,transparent)}
+section.s{max-width:1080px;margin:0 auto;padding:80px max(4vw,20px)}
+section.s h3{font:700 clamp(24px,2.6vw,34px) "Shippori Mincho",serif;margin:0 0 .4em;letter-spacing:.06em}
+section.s .lead{color:var(--sub);margin:0 0 28px}
+.fests{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.fcard{position:relative;padding:22px 20px 20px;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 22%,#0b1026),#0b1026 70%);border:1px solid color-mix(in srgb,var(--fc) 40%,transparent);cursor:pointer}
+.fcard.now{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc),0 0 28px color-mix(in srgb,var(--fc) 35%,transparent)}
+.fcard .when{font-size:12px;color:var(--fc);letter-spacing:.2em}
+.fcard .when a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fcard h4{font:700 22px "Shippori Mincho",serif;margin:.2em 0 .4em}
+.fcard p{margin:0;font-size:14px;color:#d8d2c8}
+.fcard,.ncard{overflow:hidden}
+.ph{position:relative;margin:-22px -20px 14px;aspect-ratio:16/8.4;overflow:hidden;background:color-mix(in srgb,var(--pc) 18%,#0b1026)}
+.ncard .ph{margin:-20px -20px 14px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,16,38,.08) 0%,rgba(11,16,38,.18) 45%,color-mix(in srgb,var(--pc) 20%,#0b1026) 100%)}
+.fcard .ph{--pc:var(--fc)}.ncard .ph{--pc:var(--nc)}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ncard{position:relative;padding:20px 20px 18px;border-radius:12px;background:linear-gradient(170deg,color-mix(in srgb,var(--nc) 16%,#0b1026),#0b1026 62%);border:1px solid color-mix(in srgb,var(--nc) 36%,transparent);overflow:hidden}
+.ncard::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--nc),var(--nc2,var(--nc)))}
+.ncard .kind{font-size:12px;color:var(--sub);letter-spacing:.25em}
+.ncard h4{font:700 24px/1.35 "Shippori Mincho",serif;margin:.1em 0 .5em;letter-spacing:.06em}
+.ncard .gods{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.ncard .gods a{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:var(--ink);text-decoration:none;cursor:pointer;font-size:14px;border:1px solid color-mix(in srgb,var(--gc) 55%,transparent);border-radius:999px;padding:3px 12px 3px 8px;background:color-mix(in srgb,var(--gc) 10%,transparent)}
+.ncard .gods a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gc);box-shadow:0 0 8px var(--gc)}
+.ncard .gods a:hover,.ncard .gods a:focus-visible{background:color-mix(in srgb,var(--gc) 26%,transparent);outline:none}
+.ncard p{margin:0;font-size:14px;color:#d8d2c8;line-height:1.85}
+.ncard p.sm{margin-top:10px;font-size:12px;color:var(--sub);line-height:1.7}
+.note{color:var(--sub);font-size:14px;margin-top:18px}
+@media (min-width:821px){
+ #god{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);column-gap:20px;align-items:center}
+ #god .pic{grid-row:1 / span 3;margin:0 0 14px}
+ #god .mo,#god h2,#god .dom{grid-column:2}
+ #god .dom{margin-bottom:.6em}
+ #god dl,#god .fest{grid-column:1 / -1}
+ #god .fest{margin-top:12px}
+ .panel .lead{margin-bottom:1.4em}
+ .nav2{margin-top:16px}
+}
+@media (max-width:820px){
+ .fests,.ncards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * max(4vw,20px));padding:0 max(4vw,20px) 10px;scroll-padding:0 max(4vw,20px);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .fests::-webkit-scrollbar,.ncards::-webkit-scrollbar{display:none}
+ .fcard,.ncard{flex:0 0 84%;scroll-snap-align:start;scroll-snap-stop:always}
+ .swipe{display:flex;justify-content:center;gap:6px;margin-top:10px}
+ .swipe i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,transform .3s}
+ .swipe i.on{background:var(--hi);transform:scale(1.3)}
+}
+@media (min-width:821px){.swipe{display:none}}
+@media (max-width:820px){
+ #wheelsec{grid-template-columns:1fr;padding-top:110px}
+ .wwrap{width:min(88vw,520px)}
+ #wheel .kan{font-size:26px}
+ #god{min-height:0}
+}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(7,10,24,.5)}.gnav a:hover,.gnav a:focus-visible{background:color-mix(in srgb,var(--hi) 22%,rgba(7,10,24,.5));outline:none}.gnav a[aria-current]{background:color-mix(in srgb,var(--hi) 30%,rgba(7,10,24,.6));border-color:var(--hi)}a.home{color:inherit;text-decoration:none}@media(max-width:600px){.gnav{gap:4px}.gnav a{padding:4px 9px;font-size:12px}}
+footer.gfoot{background:#1a0e08;color:var(--sub);padding:40px max(6vw,16px);font-size:14px;line-height:1.8}footer.gfoot small{font-size:12px}
+</style></head><body>
+<header><a class="home" href="index.html"><b>十二柱と暦</b><small>ミーヴェラ</small></a><nav class="gnav" aria-label="サイト"><a href="map.html">世界地図</a><a href="timeline.html">年表</a><a href="gods.html" aria-current="page">十二柱と暦</a><a href="races.html">民</a><a href="index.html#works">作品</a></nav></header>
+
+<section id="wheelsec"><div class="mbg" id="bgA"></div><div class="mbg" id="bgB"></div>
+ <div class="wwrap"><div class="pointer"></div><svg id="wheel" viewBox="-300 -300 600 600"></svg>
+  <div class="core"><div><small>ガヴァール暦</small><b id="cm">一の月</b><i id="ck">霜輪</i></div></div></div>
+ <div class="panel">
+  <h1>一年を守護する、十二柱の神々</h1>
+  <p class="lead">十二の月が巡り、ミーヴェラの一年となる。月ごとに一柱ずつ、神がその月を守っている。</p>
+  <div id="god"></div>
+  <div class="nav2"><button id="pv">← 前の月</button><button id="nx">次の月 →</button></div>
+ </div>
+</section>
+
+<section class="s" id="fs">
+ <h3>一年の祭</h3>
+ <p class="lead">祈りの国々に広く受け継がれる祭。祭の日には、月はその守り神の名で呼ばれる。</p>
+ <div class="fests" id="fests"></div><div class="swipe" data-for="fests" aria-hidden="true"></div>
+</section>
+
+<section class="s" id="fs2">
+ <h3>国と土地の祭</h3>
+ <p class="lead">国や土地ごとに、それぞれの祭がある。帝国デベラトールは、祭から神の名を抜いた。</p>
+ <div class="fests" id="fests2"></div><div class="swipe" data-for="fests2" aria-hidden="true"></div>
+</section>
+
+<section class="s">
+ <h3>国と守り神</h3>
+ <p class="lead">祈りの国々は、国ごとに守り神をいただく。国の人は、その神の名の前に、国だけの添え名をつけて呼ぶ。商いの国カダカラの人々は、こう祈る。「<ruby>天秤<rt>てんびん</rt></ruby>のカリゾンよ、この町を守る方よ」</p>
+ <div class="ncards" id="ntab"></div><div class="swipe" data-for="ntab" aria-hidden="true"></div>
+ <p class="note">太陽の神ロシャナは、どこか一つの国だけを守る神ではない。あらゆる国で、太陽の神として祈りを受ける。<br>ただ帝国デベラトールのみが、神々との縁を断っている。</p>
+</section>
+<footer class="gfoot">ミーヴェラ<br><small>© 2026 Mievela　映像と絵は、生成AIを使って作っています。　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>
+
+<script>
+
+const G=[
+ {n:'クロンダール',d:'時の神',sub:'悠久の時と、揺るがぬ大地',k:'霜輪',r:'しもわ',c:'#9fb7d6',f:'十二灯祭'},
+ {n:'ラズバルデ',d:'戦の神',sub:'人と人との戦と、その勝利。どの国の守り神でもなく、兵と騎士に祈られる',k:'氷刃',r:'ひょうじん',c:'#8fc3d8'},
+ {n:'デルマーネ',d:'月と愛の神',sub:'夜の月と、人を想う心',k:'花雪',r:'はなゆき',c:'#e3b6cf',f:'花月夜祭'},
+ {n:'グザルク',d:'旅と山の神',sub:'旅路と、峰を越える風',k:'峠風',r:'とうげかぜ',c:'#a9cfa0'},
+ {n:'アフザーク',d:'匠の神',sub:'一つの技を極め、物を作り、建てる、職人の神',k:'鎚火',r:'つちび',c:'#d8a46a'},
+ {n:'ダリーゼ',d:'海の神',sub:'海と、船の針路',k:'白帆',r:'しらほ',c:'#6fb2d6'},
+ {n:'カリゾン',d:'川と知恵の神',sub:'流れる川と学び。川船の商人もまた、この神に祈る',k:'水鏡',r:'みずかがみ',c:'#7cc3c0'},
+ {n:'セタレア',d:'星と正義の神',sub:'夜空にかかる、正義の星',k:'星路',r:'ほしみち',c:'#b9b4e8'},
+ {n:'トルゴズ',d:'雷槌の神',sub:'天より降る災いを、打ち砕く槌',k:'遠雷',r:'えんらい',c:'#d6d08a'},
+ {n:'ネハリア',d:'実りの神',sub:'畑と森の実り。育て、食べさせたいと願う者が祈る',k:'穂波',r:'ほなみ',c:'#e0c060',f:'穂流し祭'},
+ {n:'ソグマド',d:'誓いと送り火の神',sub:'誓いを見届ける火と、死者の送り火',k:'灯舟',r:'ひぶね',c:'#e48a5a',f:'銀潮祭'},
+ {n:'ロシャナ',d:'太陽の神',sub:'空を巡る、日輪の光',k:'暁火',r:'ぎょうか',c:'#f0a94a',f:'燎夜祭'},
+];
+const F={
+ '十二灯祭':{w:'年のはじめ',p:'十二柱にひとつずつ灯をともし、この一年の守りを願う。新たな年の数と、その年を受け持つ神の名は、祈りの場から告げられる。'},
+ '花月夜祭':{w:'春のはじめ',p:'月夜に、想う人へ花を贈る。月と愛の神デルマーネに捧げる祭。'},
+ '穂流し祭':{w:'秋、とり入れのあと',p:'その年はじめての金の穂を、祈りの場の泉へ流す。実りを供え、皆で分かち合う。'},
+ '銀潮祭':{w:'秋の終わり',p:'死んだ人の命は、地の下を流れる「いのちの潮」へ帰り、やがてまた生まれてくると伝わる。その道ゆきが無事であるよう、人々は灯を水に流す。灯を浮かべた夜の水面が、銀にきらめく。'},
+ '燎夜祭':{w:'冬の、昼がいちばん短い日',p:'夜通しかがり火を焚き、朝日を待つ。この夜、貧しき者に糧が配られる。'},
+};
+const EXTRA=[
+ {h:'暁鐘祭',w:'<a href="timeline.html#at-13">千火の夜</a>が明けた日',p:'最も新しい祭。あの夜が明けた朝、同盟の鐘が鳴った。この日、人々は、町々を守って倒れた賢者の塚に集い、死者を弔い、生き延びたことを祝う。',i:'v/f_gyosho.jpg',c:'#c7cbd6'},
+ {h:'国開きの祭',w:'国ごとに',p:'国を開いた長と、その守り神を祀る。船大工の国ブリマールでは、この祭を「竜骨祭」と呼ぶ。',i:'v/f_kunibiraki.jpg',c:'#b08a6a'},
+ {h:'饗石祭',w:'国ざかいの村　年に一度',p:'国ざかいに置かれた、境の石の前で開く祭。両側の村が石に花をかけ、ともに食べる。石が動いていないかを確かめ、もめごともこの席で取り決める。',i:'v/f_kyoseki.jpg',c:'#a89a84'},
+ {h:'来聘祭',w:'カキワ　外の船が来る年',p:'閉じた島の国が、外の船を迎える祭。神へのお返しの品が、港町から奥の門へと運ばれてゆく。来た船の商人たちも、自分の国の楽と舞で列に加わる。',i:'v/f_raihei.jpg',c:'#9fb7d6'},
+];
+
+const N=[
+ {k:'海の国',n:'ブリマール',i:'v/brimar.jpg',g:[[4,'竜骨']],p:'船大工と船乗りの国。荒海を越えてゆく'},
+ {k:'森の国',n:'フォンセルヴ',i:'v/fonselve.jpg',g:[[2,'翠帳']],p:'森を守り、逃れ来た者を迎え入れる国',sm:'花月夜祭には、森で春いちばんに咲く花を贈る'},
+ {k:'商いの国',n:'カダカラ',i:'v/kadakara.jpg',g:[[6,'天秤']],p:'大河の中洲に栄える、古い祈りの国。国から国へ渡る言葉と字は、この国の商人が運んだという'},
+ {k:'高地の国',n:'ボルヴァルド',i:'v/borvald.jpg',g:[[10,'竜約']],p:'誓いを重んじる、雪の高地の谷々の国'},
+ {k:'島々の小さな国々',n:'ヘヌア',i:'v/henua.jpg',g:[[5,'環海'],[9,'瑞種']],p:'瑠璃海に連なる島々。海を渡ってきた長の島は海の神を、畑を開いた長の島は実りの神を祀る'},
+ {k:'知恵の国',n:'レトリアン',i:'v/letorian.jpg',g:[[6,'叡灯']],p:'大河の河口の沖に浮かぶ、二つの島。風と霧の中に、石の学び舎と大きな書庫が建つ'},
+ {k:'閉じた島の国',n:'カキワ',i:'v/kakiwa.jpg',g:[[0,'刻暦']],p:'暦の定める年に訪れる船のみを通す、東の海の島'},
+ {k:'南の島の国',n:'ヴァイホロ',i:'v/vaihoro.jpg',g:[[5,'越海']],p:'南の海の、商いの通り道。どの国の船もこの港に帆を下ろし、名高い薬と手仕事の品を積んでゆく'},
+ {k:'',n:'ダウラハト',i:'v/daurahat.jpg',g:[[8,'雷砕']],p:'細い陸の上に続く、岩山の国。沈んだ都への北の口を、長く見張ってきた。いまは道ぞいの町ごとに帝国のとりでが立ち、門の前に白い灯がともる'},
+ {k:'',n:'カクラ',i:'v/kakura.jpg',g:[[7,'天狼']],p:'水田の広がる、米と絹の国。千火の夜、東の海べにある帝国のとりでが焼けたのを見て、人々は立ち上がり、そして敗れた',sm:'この国では、日を金烏、月を玉兎と呼ぶ'},
+ {k:'',n:'アクイロスの国々',i:'v/aquilos_nations.jpg',g:[[3,''],[2,'']],p:'帝国に先に従えられた、八つの小さな国。泉は細り、祈りは家の中へ隠れた。それでも人々は、守り神の古い添え名を、いまも声をひそめて呼ぶ',sm:'年はじめの夜、かくれて祈る家は、卓に十二の小皿を並べ、一皿ずつに初物を少し盛る。十二の灯の代わりである'},
+ {k:'',n:'ナルタル',i:'v/nartal.jpg',g:[[11,'穹廬']],p:'大草原を、馬とともに移りゆく部族。日のいちばん長いころ、部族は古い都の泉へ集い、相撲と馬と弓を競う。勝った部族が、一年のあいだ泉の番をする',tribe:1},
+];
+const YM={竜骨:'りゅうこつ',翠帳:'すいちょう',天秤:'てんびん',竜約:'りゅうやく',環海:'かんかい',瑞種:'ずいしゅ',叡灯:'えいとう',刻暦:'こくれき',越海:'えっかい',雷砕:'らいさい',天狼:'てんろう',穹廬:'きゅうろ'},rb=x=>YM[x]?`<ruby>${x}<rt>${YM[x]}</rt></ruby>`:x;
+const FR={花月夜祭:'はなづきよさい',銀潮祭:'ぎんちょうさい',燎夜祭:'りょうやさい',暁鐘祭:'ぎょうしょうさい',饗石祭:'きょうせきさい',来聘祭:'らいへいさい'},fr=x=>FR[x]?`<ruby>${x}<rt>${FR[x]}</rt></ruby>`:x;
+
+const ph=u=>u?`<div class="ph"><img src="${u}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>`:'';
+const KN=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+const svg=document.getElementById('wheel'),R1=290,R0=130;
+function arc(i){const a0=(i*30-105)*Math.PI/180,a1=((i+1)*30-105)*Math.PI/180;
+ const p=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;
+ return `M${p(R0,a0)} L${p(R1,a0)} A${R1} ${R1} 0 0 1 ${p(R1,a1)} L${p(R0,a1)} A${R0} ${R0} 0 0 0 ${p(R0,a0)}Z`}
+svg.innerHTML=G.map((g,i)=>{const a=(i*30-90)*Math.PI/180,x=225*Math.cos(a),y=225*Math.sin(a),x2=160*Math.cos(a),y2=160*Math.sin(a),rot=i*30;
+ return `<g class="seg" data-i="${i}"><path d="${arc(i)}"/><text class="kan" x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})">${g.k}</text><text class="no" x="${x2}" y="${y2}" transform="rotate(${rot} ${x2} ${y2})">${KN[i]}</text></g>`}).join('');
+let cur=0,turn=0,flip=0;
+const bgA=document.getElementById('bgA'),bgB=document.getElementById('bgB');
+function setBg(i){const u=`gm/m${String(i+1).padStart(2,'0')}.jpg`;const on=flip?bgA:bgB,off=flip?bgB:bgA;flip^=1;const im=new Image();im.onload=()=>{on.style.backgroundImage=`url(${u})`;on.classList.add('on');off.classList.remove('on')};im.src=u}
+for(let i=0;i<12;i++){(new Image()).src=`gm/m${String(i+1).padStart(2,'0')}.jpg`}
+function show(i,from){
+ const d=((i-cur)%12+12)%12;turn+= (d<=6?d:d-12);cur=i;
+ svg.style.transform=`rotate(${-turn*30}deg)`;
+ svg.querySelectorAll('.seg').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));
+ setBg(i);
+ const g=G[i];document.documentElement.style.setProperty('--c',g.c);
+ document.getElementById('cm').textContent=KN[i]+'の月';document.getElementById('ck').textContent=g.k+'（'+g.r+'）';
+ const ep=(r,x)=>x?`${r.n}（${rb(x)}の${g.n}）`:r.n;
+ const hit=N.map(r=>[r,r.g.find(x=>x[0]===i)]).filter(x=>x[1]);
+ const ns=hit.filter(x=>!x[0].tribe).map(x=>ep(x[0],x[1][1])).join('・'),tb=hit.filter(x=>x[0].tribe).map(x=>`${x[0].n}の草原の部族（${rb(x[1][1])}の${g.n}）`).join('・');
+ let extra='';
+ if(i===11)extra='<dt>国</dt><dd>どの国でも、太陽の神として祈られる</dd>';
+ else if(ns)extra=`<dt>守る国</dt><dd>${ns}</dd>`;
+ if(tb)extra+=`<dt>部族</dt><dd>${tb}</dd>`;
+ const f=g.f?`<div class="fest"><b>${fr(g.f)}</b>　<span style="color:var(--sub);font-size:13px">${F[g.f].w}</span><br>${F[g.f].p}</div>`:'';
+ document.getElementById('god').innerHTML=`<div class="pic" style="background-image:url(gm/m${String(i+1).padStart(2,'0')}.jpg)"></div><div class="mo">${KN[i]}の月　${g.k}</div><h2>${g.n}</h2><p class="dom">${g.d}　―　${g.sub}</p><dl><dt>守る月</dt><dd>${KN[i]}の月${g.f?`（祭の日には「${g.n}の月」と呼ぶ）`:''}</dd>${extra}</dl>${f}`;
+}
+svg.addEventListener('click',e=>{const s=e.target.closest('.seg');if(s)show(+s.dataset.i)});
+document.getElementById('pv').onclick=()=>show((cur+11)%12);
+document.getElementById('nx').onclick=()=>show((cur+1)%12);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show((cur+1)%12);if(e.key==='ArrowLeft')show((cur+11)%12)});
+
+const fe=document.getElementById('fests');
+fe.innerHTML=G.map((g,i)=>g.f?`<div class="fcard" style="--fc:${g.c}" data-i="${i}">${ph(`gm/m${String(i+1).padStart(2,'0')}.jpg`)}<div class="when">${KN[i]}の月　${F[g.f].w}</div><h4>${fr(g.f)}</h4><p>${F[g.f].p}</p></div>`:'').join('');
+document.getElementById('fests2').innerHTML=EXTRA.map(x=>`<div class="fcard" style="--fc:${x.c};cursor:default">${ph(x.i)}<div class="when">${x.w}</div><h4>${fr(x.h)}</h4><p>${x.p}</p></div>`).join('');
+fe.addEventListener('click',e=>{const c=e.target.closest('.fcard[data-i]');if(c){show(+c.dataset.i);scrollTo({top:0,behavior:'smooth'})}});
+
+document.getElementById('ntab').innerHTML=N.map(r=>{const ids=r.g.map(x=>x[0]);
+ const gs=r.g.map(([i,x])=>`<a data-i="${i}" style="--gc:${G[i].c}">${G[i].d} ${x?rb(x)+'の':''}${G[i].n}</a>`).join('');
+ return `<article class="ncard" style="--nc:${G[ids[0]].c};--nc2:${G[ids[ids.length-1]].c}">${ph(r.i)}${r.k?`<div class="kind">${r.k}</div>`:''}<h4>${r.n}</h4><div class="gods">${gs}</div><p>${r.p}</p>${r.sm?`<p class="sm">${r.sm}</p>`:''}</article>`}).join('');
+
+document.querySelectorAll('.swipe').forEach(sw=>{const box=document.getElementById(sw.dataset.for),n=box.children.length;
+ sw.innerHTML='<i></i>'.repeat(n);const dots=[...sw.children];
+ const upd=()=>{const w=box.children[0].offsetWidth+12,k=Math.round(box.scrollLeft/w);dots.forEach((d,j)=>d.classList.toggle('on',j===Math.min(n-1,k)))};
+ box.addEventListener('scroll',upd,{passive:true});upd()});
+document.getElementById('ntab').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a){show(+a.dataset.i);scrollTo({top:0,behavior:'smooth'})}});
+
+const NOW=new Date().getMonth();
+{const a=(NOW*30-90)*Math.PI/180;svg.querySelector(`.seg[data-i="${NOW}"]`).insertAdjacentHTML('beforeend',`<circle class="now" cx="${(142*Math.cos(a)).toFixed(1)}" cy="${(142*Math.sin(a)).toFixed(1)}" r="5"/>`)}
+{const c=document.querySelector(`.fcard[data-i="${NOW}"]`);if(c){c.classList.add('now');const b=c.parentNode;if(b.scrollWidth>b.clientWidth)b.scrollLeft=c.offsetLeft-b.offsetLeft-(b.clientWidth-c.offsetWidth)/2}}
+const qm=location.hash.match(/^#m(\d+)$/);show(qm?(+qm[1]-1)%12:NOW);
+</script>
+</body></html>

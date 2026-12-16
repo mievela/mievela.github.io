@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>世界の歩み ― ミーヴェラ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="世界の歩み ― ミーヴェラ">
+<meta property="og:description" content="五度の劫災を越えて、七千余年。人の歩みを、はじまりから今へたどる。">
+<meta property="og:image" content="https://mievela.github.io/v/og_timeline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--ai:#0b1026;--hi:#e9a25a;--ink:#efe9df;--sub:#a9a39a;--wh:#e8ecf2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+html.free{scroll-snap-type:y proximity}
+@media (max-height:500px){html{scroll-snap-type:y proximity}}
+.snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start}
+.snap.head{scroll-snap-stop:always}
+html,body{margin:0;background:#070a18;color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",sans-serif}
+.mincho{font-family:"Shippori Mincho","Yu Mincho",serif}
+header{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px max(3vw,16px);pointer-events:none}
+header>*{pointer-events:auto}
+header b{font:700 20px "Shippori Mincho",serif;letter-spacing:.06em}
+header small{display:block;font-size:11px;color:var(--sub);letter-spacing:.3em}
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#070a18}
+.ly{position:absolute;inset:-6vh 0;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 0s 1.6s;transform:translate3d(0,var(--py,0),0);will-change:opacity,transform}
+.ly.on{opacity:1;visibility:visible;transition:opacity 1.6s ease,visibility 0s}
+.ly .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.55);transform:scale(1.06)}
+.ly.on .img{animation:kb 42s ease-in-out infinite alternate}
+@keyframes kb{0%{transform:scale(1.06) translate(0,0)}100%{transform:scale(1.2) translate(-2.5%,-1.5%)}}
+.ly video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);filter:saturate(.95) brightness(.72);transition:opacity 1.8s ease,transform 6s cubic-bezier(.2,.6,.2,1)}
+.ly video.ready{opacity:1;transform:scale(1)}
+.ly.fog .img{filter:blur(8px) brightness(.3) saturate(.35)}
+.ly.fog video{filter:blur(5px) brightness(.42) saturate(.35)}
+.ly .mist{position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 40%,rgba(200,205,220,.2),transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(200,205,220,.15),transparent 55%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(8%)}}
+.ly.shelf .img{filter:blur(3px) brightness(.32) saturate(.8)}
+.ly.shelf .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(27,20,48,.55),rgba(7,6,15,.92) 72%)}
+.ly.shelf .thread{position:absolute;left:10%;right:0;top:64%;height:1px;background:linear-gradient(90deg,rgba(200,170,255,0),rgba(200,170,255,.6));transform:scaleX(0);transform-origin:left;transition:transform 2.4s ease .4s}
+.ly.shelf.on .thread{transform:none}
+.ly.open .img{filter:saturate(.7) brightness(.3)}
+.ly.open .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(20,32,74,.35),rgba(7,10,24,.9) 72%)}
+.ly.gap{background:#05060c}
+.ly.gap .img{filter:blur(6px) brightness(.4) saturate(.5)}
+.ly.dis{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--c,#d9773a) 16%,#0a0607),#050304 72%)}
+.ly.dis .line{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,var(--c,#d9773a) 25%,var(--c,#d9773a) 75%,transparent);box-shadow:0 0 26px var(--c,#d9773a),0 0 60px color-mix(in srgb,var(--c,#d9773a) 50%,transparent);transform:scaleX(0);transition:transform 1.6s cubic-bezier(.7,0,.2,1) .2s}
+.ly.dis.on .line{transform:none}
+.ly.dis .img{filter:saturate(.55) brightness(.34)}
+.ly.dis .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--c,#d9773a) 14%,rgba(10,6,7,.35)),rgba(5,3,4,.9) 78%)}
+.ly .embers{position:absolute;inset:0;opacity:.8;background-image:radial-gradient(2px 2px at 12% 80%,var(--c) 50%,transparent),radial-gradient(2px 2px at 28% 70%,var(--c) 50%,transparent),radial-gradient(3px 3px at 44% 90%,var(--c) 50%,transparent),radial-gradient(2px 2px at 61% 76%,var(--c) 50%,transparent),radial-gradient(2px 2px at 77% 86%,var(--c) 50%,transparent),radial-gradient(3px 3px at 90% 72%,var(--c) 50%,transparent);background-size:100% 100%;animation:rise 9s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-70vh);opacity:0}}
+#shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,10,24,.78) 0%,rgba(7,10,24,0) 22%),linear-gradient(90deg,rgba(7,10,24,.88) 0%,rgba(7,10,24,.5) 36%,rgba(7,10,24,0) 66%),linear-gradient(0deg,rgba(7,10,24,.85) 0%,rgba(7,10,24,0) 40%)}
+#yr{position:fixed;z-index:9;top:58px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+#yr small{display:block;font:500 12px "Shippori Mincho",serif;letter-spacing:.5em;color:var(--hi)}
+#yr b{display:block;font:700 clamp(34px,4.6vw,56px)/1.1 "Shippori Mincho",serif;color:#fff6e6;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(233,162,90,.45),0 2px 14px #000}
+#yr i{display:block;font-style:normal;font-size:12px;color:var(--sub);letter-spacing:.2em;min-height:1.5em}
+main{position:relative;z-index:2}
+.seg{position:relative;height:var(--h,100vh)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 clamp(24px,4.5vw,72px) clamp(80px,13vh,140px)}
+.in{max-width:31em}
+.in>*{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.seg.vis .in>*{opacity:1;transform:none}
+.seg.vis .in>:nth-child(2){transition-delay:.15s}.seg.vis .in>:nth-child(3){transition-delay:.3s}.seg.vis .in>:nth-child(4){transition-delay:.45s}.seg.vis .in>:nth-child(5){transition-delay:.6s}
+.span{font-size:13px;color:var(--hi);letter-spacing:.2em;text-shadow:0 1px 8px #000}
+.seg h2{font:700 clamp(30px,3.8vw,52px)/1.3 "Shippori Mincho",serif;margin:.15em 0 .45em;letter-spacing:.06em;text-shadow:0 2px 18px #000}
+.seg p{margin:0 0 1em;font-family:"Shippori Mincho",serif;font-size:clamp(15px,1.25vw,18px);line-height:2;text-shadow:0 1px 10px #000}
+.go{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
+.go a{color:var(--ink);text-decoration:none;font-size:13px;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:6px 14px;background:rgba(7,10,24,.55)}
+.go a:hover,.go a:focus-visible{background:color-mix(in srgb,var(--hi) 25%,transparent);outline:none}
+.thumbs{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.thumbs a{position:relative;display:block;width:150px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background-size:cover;background-position:center;transition:border-color .6s,box-shadow .6s}
+.thumbs a span{position:absolute;left:0;right:0;bottom:0;padding:2px 8px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.thumbs a:hover,.thumbs a.now{border-color:var(--hi)}
+.thumbs a.now{box-shadow:0 0 16px rgba(233,162,90,.35)}
+.pc{opacity:.08;transition:opacity 1s ease,filter 1s ease;filter:blur(2px)}
+.pc.on{opacity:1;filter:none}
+.seg.dis .pin{align-items:center;justify-content:center;text-align:center;padding-bottom:0}
+.seg.dis .in{max-width:34em;margin-top:-4vh}
+.seg.dis h2{font-size:clamp(26px,2.8vw,38px);margin:.1em 0 1.6em}
+.seg.dis p{font-size:clamp(14px,1.1vw,16px);line-height:1.9}
+.seg.dis .kan{font:700 15px "Shippori Mincho",serif;letter-spacing:.3em;color:var(--c,#d9773a);margin:4px 0 6px}
+.seg.dis .span{color:color-mix(in srgb,var(--c,#d9773a) 70%,#fff)}
+.seg.fog h2{color:#c9ccd6;font-size:clamp(26px,3vw,40px)}
+.seg.shelf .pin{align-items:center}
+.lock{text-decoration:none;display:inline-block;margin-top:8px;font-size:13px;color:#cdbfff;border:1px dashed rgba(205,191,255,.5);border-radius:999px;padding:4px 14px}
+.lock:hover,.lock:focus-visible{background:rgba(205,191,255,.12);outline:none}
+.seg.gap{display:grid;place-items:center}
+.seg.gap .q{font:700 64px "Shippori Mincho",serif;color:rgba(255,255,255,.18)}
+.seg.open .pin{align-items:center}
+.seg.open h1{font:700 clamp(34px,4.4vw,60px)/1.4 "Shippori Mincho",serif;margin:0 0 .4em;letter-spacing:.08em;white-space:nowrap}
+.seg.open p{color:var(--sub)}
+.seg.open p.def{color:var(--ink);font-size:clamp(14px,1.1vw,16px);border-left:2px solid #d9773a;padding-left:12px}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--hi);font-size:14px;letter-spacing:.2em}
+.hint::after{content:"";width:1px;height:44px;background:var(--hi);animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+#side{position:fixed;z-index:9;right:max(2.4vw,14px);top:50%;transform:translateY(-50%);padding-right:14px}
+#side .bar{position:absolute;right:0;top:4px;bottom:4px;width:2px;background:rgba(255,255,255,.12);border-radius:2px}
+#side .fill{position:absolute;right:0;top:4px;width:2px;background:var(--hi);border-radius:2px;height:0}
+#side a{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--sub);text-decoration:none;font:500 13px/1 "Shippori Mincho",serif;letter-spacing:.2em;padding:9px 0;text-shadow:0 1px 8px #000;transition:color .4s}
+#side a::after{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;margin-right:-18px;background:#070a18;transition:background .4s,box-shadow .4s}
+#side a.cur{color:#fff6e6}
+#side a.cur::after{background:var(--hi);border-color:var(--hi);box-shadow:0 0 10px var(--hi)}
+#side a:hover,#side a:focus-visible{color:var(--ink);outline:none}
+footer.gfoot{position:relative;z-index:2;scroll-snap-align:end;background:#1a0e08;color:var(--sub);padding:40px max(6vw,16px);font-size:14px;line-height:1.8}footer.gfoot small{font-size:12px}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(7,10,24,.5)}.gnav a:hover,.gnav a:focus-visible{background:color-mix(in srgb,var(--hi) 22%,rgba(7,10,24,.5));outline:none}.gnav a[aria-current]{background:color-mix(in srgb,var(--hi) 30%,rgba(7,10,24,.6));border-color:var(--hi)}a.home{color:inherit;text-decoration:none}@media(max-width:600px){.gnav{gap:4px}.gnav a{padding:4px 9px;font-size:12px}}
+@media (max-width:760px){
+ #side{display:none}
+ #shade{background:linear-gradient(180deg,rgba(7,10,24,.8) 0%,rgba(7,10,24,0) 22%),linear-gradient(0deg,rgba(7,10,24,.94) 0%,rgba(7,10,24,.72) 38%,rgba(7,10,24,0) 70%)}
+ .pin{padding:0 20px 92px}
+ .seg h2{font-size:clamp(26px,7.4vw,34px)}
+ .seg.open h1{white-space:normal;font-size:clamp(28px,8.4vw,38px)}
+ .seg.dis .in{margin-top:0}
+ .seg.dis h2{margin-bottom:1.4em}
+ #yr{top:auto;bottom:max(14px,env(safe-area-inset-bottom));background:rgba(7,10,24,.72);padding:6px 16px;border-radius:12px}
+ #yr b{font-size:26px}
+ .thumbs a{width:calc(50% - 5px)}
+ .thumbs.many a{width:calc((100% - 20px)/3)}    .ly .img{background-position:40% center}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .ly.on .img,.ly .mist,.ly .embers,.hint::after{animation:none}
+ .ly video{transform:none}
+ .pc{transition:none;filter:none}
+}
+</style></head><body>
+<header><a class="home" href="index.html"><b>世界の歩み</b><small>ミーヴェラ</small></a><nav class="gnav" aria-label="サイト"><a href="map.html">世界地図</a><a href="timeline.html" aria-current="page">年表</a><a href="gods.html">十二柱と暦</a><a href="races.html">民</a><a href="index.html#works">作品</a></nav></header>
+<div id="stage" aria-hidden="true"></div>
+<div id="shade"></div>
+<div id="yr" aria-hidden="true"><small>ガヴァール暦</small><b>―</b><i></i></div>
+<nav id="side" aria-label="時代"><div class="bar"></div><div class="fill"></div></nav>
+<main id="track"></main>
+<script>
+
+
+const S=[
+ {t:'open',h:100,ttl:'人の歴史、七千余年',p:'神々が去った年を、ミーヴェラの人々は暦のはじまりとする。<br>その年から今に至る、人の歩み。',d:'<ruby>劫災<rt>ごうさい</rt></ruby>――世界をゆるがす、大いなる災い。人の歴史に、五度。',y:null,img:'v/tl_open.jpg'},
+ {t:'shelf',h:110,span:'歌に語られた世界',ttl:'リシェラ',p:'かつて、もうひとつの世界があったと歌は伝える。ミーヴェラの人々は、それをおとぎ話と呼ぶ。',lock:'『千色の繭』に歌われる',y:null,img:'v/w_senshoku.jpg'},
+ {t:'gap',h:70,y:null,img:'v/tl_gap.jpg'},
+ {t:'era',k:'hajimari',h:230,span:'ガヴァール暦1年〜2400年ごろ',ttl:'はじまりの時代',p:'世界を創り終えた神々は、人に火と田畑、そして祈りの作法を授けて去ったと伝わる。人はゆりかごの地を出て、ゆっくりと世界へ広がっていった。',y0:1,y1:2400,img:'v/tl_hajimari.jpg',map:'hajimari',vids:[['e_hajimari_gavar','ガヴァール']]},
+ {t:'dis',h:100,span:'2400年ごろ',ttl:'第一劫災',p:'世界を飢えが覆った。神を忘れた報いと伝わる。',y0:2400,y1:2400,c:'#c9a35a',img:'v/tl_dis1.jpg'},
+ {t:'era',k:'inori',h:200,span:'2400年ごろ〜3100年ごろ　約700年',ttl:'祈りの時代',p:'国々がそれぞれの守り神を戴いた、長き時代。<br>祈れば赦される――人々はそう信じていた。',y0:2400,y1:3100,img:'v/tl_inori.jpg',map:'inori',vids:[['e_inori_gavar','聖地ガヴァール'],['e_inori_kadakara','カダカラ']]},
+ {t:'dis',h:100,span:'3100年ごろ',ttl:'第二劫災',p:'聖地を奪い合う聖戦が起こる。<br>祈りは人を救わない――人はそれを知った。',y0:3100,y1:3100,c:'#d9773a',img:'v/tl_dis2.jpg'},
+ {t:'era',k:'kiko',h:210,span:'3100年ごろ〜4900年ごろ　約1800年',ttl:'機煌の時代',p:'光る石を掘り、その石から力を引く技――<ruby>機煌<rt>フルゴル</rt></ruby>。神に頼らぬその力で、インドゥペラの国が世界の多くを従えたと伝わる。',y0:3100,y1:4900,img:'v/tl_kiko.jpg',map:'kiko',vids:[['e_kiko_kunabros','クナブロス']]},
+ {t:'dis',h:100,span:'4900年ごろ',ttl:'第三劫災',p:'インドゥペラの都、地の底へ沈む。人は今も「知を求めたから落ちた」と語る。',y0:4900,y1:4900,c:'#b8bcc6',img:'v/tl_dis3.jpg'},
+ {t:'fog',k:'osore',h:160,span:'4900年ごろ〜5500年ごろ',ttl:'記録の残っていない六百年',p:'都が沈んでのちの、六百年。',y0:4900,y1:5500,img:'v/tl_osore.jpg',map:'osore'},
+ {t:'dis',h:120,span:'5500年ごろ〜5800年ごろ',ttl:'第四劫災',p:'三百年に及ぶ、長き戦。その果てに、世界は初めて手を結んだ。',y0:5500,y1:5800,c:'#6f9fd0',img:'v/tl_dis4.jpg'},
+ {t:'era',k:'teikoku',h:300,span:'5800年ごろから　千年あまり',ttl:'ヴォルセニア同盟の約束',seq:1,one:1,p:'長き戦の果てに、世界はヴォルセニア同盟の約束を交わしたと伝わる。<br>|武器の鉄を鋤の刃に打ち直し、人は飢えた畑を耕した。<br>|やがて道と海が開け、町々には、いろいろな民が隣り合って暮らすようになった。<br>|国どうしが国ざかいで争っても、最後は取り決めで和を結んだ。<br>|外にも内にも戦の無い日々が続き、同盟はいつしかゆるんでいった。<br>|それでも、その約束は千年を越え、今なお続いている。',y0:5800,y1:6968,img:'v/tl_alliance.jpg',map:null,vids:[]},
+ {t:'era',k:'teikoku',h:230,span:'6968年から　約70年',ttl:'帝国デベラトール',seq:1,p:'ドゥランティウス・ヴィンデクスという一人の男が、貧しいまま残った国々をひとつにまとめた。<br>|「神は豊かな国だけを守る。神はいらない」――こうして、帝国デベラトールが興った。<br>|いま、仮面の皇帝のもとで、帝国はいくつもの国を従えている。',y0:6968,y1:7034,img:'v/tl_teikoku.jpg',map:'teikoku',vids:[['e_teikoku_gokugoku','機煌獄'],['fornas','帝国の都フォルナス']]},
+ {t:'dis',h:230,span:'数年前のひと晩',kan:'第五劫災',ttl:'千火の夜',seq:1,p:'帝国は、火を噴く「燃える水」を千の器に分け、同盟の国々を一度に打とうとしていた。<br>|ただひと晩のうちに、その器がいっせいに割れた。|火の筋は夜空を渡り、|岬からは竜の神クルシェドラが飛び立って、やがてガヴァールの平原に落ちた。<br>|祈りの国々の人々は「帝国が奪った竜の火が、持ち主に帰った」とささやき合い、<br>|帝国は「祈る者たちが竜を呼んだ」と伝える。',y0:7034,y1:7034,c:'#e9e4da',big:1,img:'v/tl_dis5.jpg'},
+ {t:'era',k:'',h:340,span:'ガヴァール暦7038年',ttl:'いま',p:'千火の夜から数年。癒えきらぬ世界で、ヴォルセニア同盟と帝国は、いまもにらみ合う。',y0:7038,y1:7038,img:'v/tl_now.jpg',map:'',vids:[['gavar','ガヴァール'],['brimar','ブリマール'],['fonselve','フォンセルヴ'],['kadakara','カダカラ'],['borvald','ボルヴァルド']]},
+];
+const tr=document.getElementById('track'),stage=document.getElementById('stage');
+
+const para=s=>s.seq?s.p.split('|').map((x,j)=>`<span class="pc" data-t="${(j/(s.p.split('|').length-1)).toFixed(3)}">${x}</span>`).join(''):s.p.replace(/\|/g,'');
+
+function stops(s){
+ const r=s.h-100,n=(s.vids||[]).length,f=[0];
+ for(let j=1;j<n;j++)f.push(j/n);
+ if(r>=40)f.push(1);
+ if(s.seq){const m=s.p.split('|').length;for(let j=1;j<m;j++){const t=j/(m-1);if(!f.some(x=>Math.abs(x-t)<.08))f.push(t)}f.sort((a,b)=>a-b)}
+ return f;
+}
+
+tr.innerHTML=S.map((s,i)=>{
+ const cls='seg '+({era:'',fog:'fog',dis:'dis',shelf:'shelf',gap:'gap',open:'open'}[s.t]);
+ let inner='';
+ if(s.t==='open')inner=`<div class="pin"><div class="in"><h1>${s.ttl}</h1><p class="mincho">${s.p}</p>${s.d?`<p class="mincho def">${s.d}</p>`:''}<div class="hint">下へ進む</div></div></div>`;
+ else if(s.t==='gap')inner=`<div class="q">？</div>`;
+ else if(s.t==='shelf')inner=`<div class="pin"><div class="in"><div class="span">${s.span}</div><h2>${s.ttl}</h2><p>${s.p}</p><a class="lock" href="works_senshoku.html">${s.lock}</a></div></div>`;
+ else if(s.t==='dis')inner=`<div class="pin"><div class="in"><div class="span">${s.span}</div>${s.kan?`<div class="kan">${s.kan}</div>`:''}<h2>${s.ttl}</h2><p class="mincho">${para(s)}</p></div></div>`;
+ else{
+  const v=(s.vids||[]).map(([id,n])=>`<a href="map.html#open-${id}" style="background-image:url(v/${id}.jpg)"><span>${n}</span></a>`).join('');
+  inner=`<div class="pin"><div class="in"><div class="span">${s.span}</div><h2>${s.ttl}</h2><p>${para(s)}</p>
+  ${s.map!==null?`<div class="go"><a href="map.html${s.map?'#go-'+s.map:''}">この時代の地図へ</a></div>`:''}${v?`<div class="thumbs${s.vids.length>4?' many':''}">${v}</div>`:''}</div></div>`;
+ }
+ return `<section id="at-${i}" class="${cls}" style="--h:${s.h}vh;${s.c?'--c:'+s.c:''}" data-i="${i}">${inner}${stops(s).map((f,j)=>`<i class="snap${j?'':' head'}" style="top:${((s.h-100)*f).toFixed(2)}vh"></i>`).join('')}</section>`;
+}).join('');
+const segs=[...tr.children];
+tr.insertAdjacentHTML('afterend','<footer class="gfoot">ミーヴェラ<br><small>© 2026 Mievela　映像と絵は、生成AIを使って作っています。　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>');
+
+stage.innerHTML=S.map((s,i)=>{
+ const img=s.img?`<div class="img" style="background-image:url(${s.img})"></div>`:'';
+ if(s.t==='open')return `<div class="ly open">${img}<div class="tint"></div></div>`;
+ if(s.t==='shelf')return `<div class="ly shelf">${img}<div class="tint"></div><div class="thread"></div></div>`;
+ if(s.t==='gap')return `<div class="ly gap">${img}</div>`;
+ if(s.t==='dis')return `<div class="ly dis" style="--c:${s.c}">${img}<div class="tint"></div><div class="line"></div>${s.big?'<div class="embers"></div>':''}</div>`;
+ const v=(s.vids||[]).map(([id])=>`<video muted loop playsinline disablepictureinpicture preload="none" data-src="v/${id}.mp4"></video>`).join('');
+ return `<div class="ly${s.t==='fog'?' fog':''}">${img}${v}${s.t==='fog'?'<div class="mist"></div>':''}</div>`;
+}).join('');
+const lys=[...stage.children].map((el,i)=>({el,i,k:-1,v:[...el.querySelectorAll('video')],th:[...segs[i].querySelectorAll('.thumbs a')]}));
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+let cur=-1;
+const wanted=(L,j)=>cur===L.i&&L.k===j&&!document.hidden;
+function unload(v){v.pause();v.classList.remove('ready');if(v.getAttribute('src')){v.removeAttribute('src');v.load()}}
+function play(v){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+lys.forEach(L=>L.v.forEach((v,j)=>v.addEventListener('playing',()=>{if(wanted(L,j))v.classList.add('ready')})));
+function pick(L,f){
+ const n=L.v.length;const k=n?Math.min(n-1,Math.floor(f*n+.02)):-1;
+ if(k===L.k)return;L.k=k;
+ L.th.forEach((a,j)=>a.classList.toggle('now',j===k));
+ if(calm)return;
+ L.v.forEach((v,j)=>{
+  if(j===k)play(v);
+  else{v.classList.remove('ready');setTimeout(()=>{if(!wanted(L,j))unload(v)},1900)}
+ });
+}
+function activate(i){
+ if(i===cur)return;
+ const prev=lys[cur];cur=i;
+ lys.forEach(L=>L.el.classList.toggle('on',L.i===i));
+ segs.forEach((el,j)=>el.classList.toggle('vis',j===i));
+ if(prev){prev.k=-1;prev.th.forEach(a=>a.classList.remove('now'));prev.v.forEach(v=>{v.classList.remove('ready');setTimeout(()=>{if(cur!==prev.i)unload(v)},1900)})}
+}
+
+const yb=document.querySelector('#yr b'),yi=document.querySelector('#yr i');
+const side=document.getElementById('side'),fill=side.querySelector('.fill');
+const NAV=[['はじまり',3],['祈り',5],['機煌',7],['六百年',9],['同盟',11],['帝国',12],['いま',14]];
+side.insertAdjacentHTML('beforeend',NAV.map(([n,i])=>`<a href="#at-${i}" data-i="${i}">${n}</a>`).join(''));
+const navs=[...side.querySelectorAll('a')];
+const probe=document.createElement('div');probe.style.cssText='position:absolute;top:0;left:0;width:1px;height:100vh;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
+function update(){
+ const mid=scrollY+innerHeight*.5,vp=probe.offsetHeight||innerHeight;
+ let txt='―',sub='',hit=-1,f=0;
+ for(const el of segs){
+  const a=el.offsetTop,len=el.offsetHeight;
+  if(mid>=a&&mid<a+len){hit=+el.dataset.i;f=Math.min(1,Math.max(0,(scrollY-a)/Math.max(1,len-vp)));break}
+ }
+ if(hit<0)hit=mid<segs[0].offsetTop?0:segs.length-1;
+ const s=S[hit];
+ if(s.y0!=null){txt=Math.round(s.y0+(s.y1-s.y0)*f);sub=s.ttl}
+ else if(s.t==='shelf'){txt='―';sub='歌の中の世界'}else if(s.t==='gap'){txt='？';sub=''}
+ yb.textContent=txt;yi.textContent=sub;
+ activate(hit);
+ const L=lys[hit];L.el.style.setProperty('--py',((.5-f)*8).toFixed(2)+'vh');
+ pick(L,f);
+ {const ps=[...segs[hit].querySelectorAll('.pc')],on=ps.map((el,j)=>j===0||f>=+el.dataset.t-.1),last=on.lastIndexOf(true);ps.forEach((el,j)=>el.classList.toggle('on',s.one?j===last:on[j]))}
+ let c=null;navs.forEach(a=>{if(+a.dataset.i<=hit)c=a});navs.forEach(a=>a.classList.toggle('cur',a===c));
+ const sh=document.documentElement.scrollHeight-innerHeight;fill.style.height=`calc(${Math.min(1,scrollY/Math.max(1,sh))*100}% - 8px)`;
+}
+function fit(){
+ const over=segs.some(el=>{const n=el.querySelector('.in');return n&&n.scrollHeight>innerHeight-120});
+ document.documentElement.classList.toggle('free',over);
+}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{fit();req()});
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+document.addEventListener('visibilitychange',()=>{const L=lys[cur];if(!L||calm)return;L.v.forEach((v,j)=>{if(document.hidden)v.pause();else if(j===L.k)play(v)})});
+
+function jump(smooth){const m=location.hash.match(/^#at-(\d+)$/),el=m&&segs[+m[1]];if(!el)return;
+ const de=document.documentElement;if(!smooth)de.style.scrollBehavior='auto';scrollTo(0,el.offsetTop);if(!smooth)de.style.scrollBehavior='';req()}
+jump(false);addEventListener('load',()=>jump(false),{once:true});addEventListener('hashchange',()=>jump(true));
+update();
+</script>
+</body></html>

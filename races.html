@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>この星に生きる民 ― ミーヴェラ</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="この星に生きる民 ― ミーヴェラ">
+<meta property="og:description" content="土地が体を変え、暮らしが装いを変える。この星に生きる民。">
+<meta property="og:image" content="https://mievela.github.io/v/og_races.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--hi:#e9a25a;--ink:#efe9df;--sub:#a9a39a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070a18;color:var(--ink);font:16px/1.9 "Zen Kaku Gothic New",sans-serif}
+.m{font-family:"Shippori Mincho","Yu Mincho",serif}
+header{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);background:linear-gradient(#070a18e0,#070a1800)}
+header b{font:700 20px "Shippori Mincho",serif;letter-spacing:.06em}
+header small{display:block;font-size:11px;color:var(--sub);letter-spacing:.3em}
+.intro{min-height:56vh;display:grid;place-items:center;text-align:center;padding:130px 20px 40px}
+.intro h1{font:700 clamp(28px,4.4vw,52px) "Shippori Mincho",serif;letter-spacing:.12em;margin:0 0 14px}
+.intro p{color:var(--sub);margin:0}
+.race{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:5vw;padding:60px max(6vw,20px);overflow:hidden}
+.race.pair{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.race.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.race.pair.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.race.flip .fig{order:2}
+.race .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.32);z-index:0}
+.race>*:not(.bg){position:relative;z-index:1}
+.fig{display:flex;gap:12px;justify-content:center}
+.fig img{height:min(82vh,760px);width:auto;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
+.fig.two img{width:48%;height:auto;max-height:none}
+.txt h2{font:700 clamp(30px,4vw,54px) "Shippori Mincho",serif;letter-spacing:.1em;margin:0}
+.txt .home{color:var(--hi);font-size:14px;letter-spacing:.2em;margin:4px 0 22px}
+.txt p{margin:0 0 1em;max-width:34em}
+.txt ul{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.txt li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;color:#d8d2c8}
+.txt li b{display:inline-block;width:5em;color:var(--sub);font-weight:500}
+.race .txt,.race .fig{opacity:0;transform:translateY(24px);transition:opacity 1.1s ease,transform 1.1s ease}
+.race.in .txt,.race.in .fig{opacity:1;transform:none}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 1em;max-width:34em}
+.fl{padding:10px 14px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-top:2px solid color-mix(in srgb,var(--hi) 70%,transparent);font-size:15px;line-height:1.8}
+.fl{color:#d8d2c8}
+.fl b{font:700 18px/1.5 "Shippori Mincho",serif;color:#fff6e6;letter-spacing:.06em;margin-right:1px}
+.shut{min-height:60vh;display:grid;place-items:center;align-content:center;gap:28px;text-align:center;padding:60px 20px 100px}
+.next{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.next a{color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:8px 20px;font-size:14px}
+.next a:hover,.next a:focus-visible{background:color-mix(in srgb,var(--hi) 22%,transparent);outline:none}
+.shut p{margin:0;font-size:clamp(18px,2.2vw,24px);letter-spacing:.12em;color:var(--ink)}
+@media(max-width:800px){
+ .race,.race.flip,.race.pair{display:block;min-height:0;padding:0;overflow:visible}
+ .race .bg{display:none}
+ .race .fig{position:sticky;top:0;height:100vh;height:100svh;display:block;margin:0}
+ .race .fig img,.race .fig.two img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 18%;border-radius:0;border:0;box-shadow:none;transition:opacity 1s ease}
+ .race .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,24,.55),transparent 20%,transparent 42%,rgba(7,10,24,.88) 88%)}
+ .fig.two img+img{opacity:0}
+ .race.p2 .fig.two img{opacity:0}.race.p2 .fig.two img+img{opacity:1}
+ .race .txt{margin-top:-100vh;margin-top:-100svh;opacity:1;transform:none}
+ .pg{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 16px 28px}
+ .pg>.box{background:rgba(7,10,24,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 18px 8px;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+ .pg.in>.box{opacity:1;transform:none}
+ .txt h2{font-size:clamp(30px,9vw,40px)}
+ .txt .home{margin-bottom:12px}
+ .txt p{font-size:15px;line-height:1.85}
+ .flows{grid-template-columns:1fr;gap:8px}
+ .fl{padding:8px 12px 10px}
+ .txt ul{margin:10px 0 12px}
+}
+@media(prefers-reduced-motion:reduce){.race .txt,.race .fig,.pg>.box{opacity:1;transform:none;transition:none}.race .fig img{transition:none}}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 60%,transparent);border-radius:999px;padding:6px 14px;font-size:13px;line-height:1.4;background:rgba(7,10,24,.5)}.gnav a:hover,.gnav a:focus-visible{background:color-mix(in srgb,var(--hi) 22%,rgba(7,10,24,.5));outline:none}.gnav a[aria-current]{background:color-mix(in srgb,var(--hi) 30%,rgba(7,10,24,.6));border-color:var(--hi)}a.home{color:inherit;text-decoration:none}@media(max-width:600px){.gnav{gap:4px}.gnav a{padding:4px 9px;font-size:12px}}
+footer.gfoot{background:#1a0e08;color:var(--sub);padding:40px max(6vw,16px);font-size:14px;line-height:1.8}footer.gfoot small{font-size:12px}
+</style></head><body>
+<header><a class="home" href="index.html"><b>この星に生きる民</b><small>ミーヴェラ</small></a><nav class="gnav" aria-label="サイト"><a href="map.html">世界地図</a><a href="timeline.html">年表</a><a href="gods.html">十二柱と暦</a><a href="races.html" aria-current="page">民</a><a href="index.html#works">作品</a></nav></header>
+
+<section class="intro"><div><h1 class="m">この星に生きる民</h1><p>土地が身体を変え、暮らしが装いを変える。<br>三つの大陸と南の島々で出会う民。</p></div></section>
+
+<section class="race" id="r1"><div class="bg" style="background-image:url(v/rb_ilde.jpg)"></div>
+<div class="fig"><img src="rc/r1_ilde.jpg" alt="イルデ"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>イルデ</h2><div class="home">どの国にも</div>
+<p>際立った身体の印を持たぬ、この星で最も数の多い民。人のゆりかごの近くにとどまったため、その身はほとんど変わらなかった。装いは土地ごとに異なり、雪の高地に住む者は、厚い毛織りの上着に赤い帯を締める。</p></div></div>
+<div class="pg"><div class="box"><p>祈りの国々に住み続けた者もいれば、長い戦の折に高地を離れ、同盟の町々へ散った者もいる。今は、どの国の町でも、ほかの民と隣り合って暮らす。</p></div></div></div></section>
+
+<section class="race flip" id="r2"><div class="bg" style="background-image:url(v/rb_selvan.jpg)"></div>
+<div class="fig"><img src="rc/r2_selvan.jpg" alt="セルヴァン"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>セルヴァン</h2><div class="home">フォンセルヴ・カダカラ・レトリアン</div>
+<p>細身の体に長い手足、頭に沿って後ろへ流れる長い耳を持つ、森の民。かつて森へ逃れた人々は、組ごとに散り散りとなった。森の国を開いた長が泉に人々を呼び集め、ひとつの民に結び直した。今も深い森の木々のあいだに町を築き、狩りと森の恵みに生きる。</p></div></div>
+<div class="pg"><div class="box"><p>森の浅い所にいた組、深い森の奥にいた組、組からはぐれた人々。三つの流れは互いに争わず、耳のつけ根に三色の紐を巻く。最も上に巻く色が、その者の流れを示す。国開きの祭では、それぞれの祖の名が呼ばれる。</p></div></div></div></section>
+
+<section class="race pair" id="r3"><div class="bg" style="background-image:url(v/rb_popolica.jpg)"></div>
+<div class="fig two"><img src="rc/r3_popolica_f.jpg" alt="ポポリカ（女）"><img src="rc/r3_popolica_m.jpg" alt="ポポリカ（男）"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>ポポリカ</h2><div class="home">カダカラ・ヘヌア・ヴァイホロ・レトリアン</div>
+<p>小柄で身軽な、川の商いの民。祖は北の草原の民で、草原が焼けた折に、西の野へ逃れてきた。今は大河ニヴァラの町々で商いを営む。結い上げた髪は、青いガラス玉で留める。</p></div></div>
+<div class="pg"><div class="box"><p>西の野に暮らす者は、袖のない上着を着て、帯に数え玉を提げる。館を構える者は、紺の長い上着をまとう。その館は三つの大陸の町々にあり、帝国の町々にもある。</p></div></div></div></section>
+
+<section class="race pair flip" id="rk"><div class="bg" style="background-image:url(v/daurahat.jpg)"></div>
+<div class="fig two"><img src="rc/k_hashura.jpg" alt="ケシュナ（荒れ地のふち）"><img src="rc/k_eshwa.jpg" alt="ケシュナ（川べの野）"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>ケシュナ</h2><div class="home">カダカラ・フォンセルヴ</div>
+<p>獣の耳を持つ、狩りの民。乾いた荒れ地のふちに暮らし、今も獲物を狩って生きる。</p></div></div>
+<div class="pg"><div class="box"><p>荒れ地のふちに残った者も、川べの野へ移った者も、同じ太陽の神ロシャナに祈る。</p></div></div></div></section>
+
+<section class="race" id="r4"><div class="bg" style="background-image:url(v/rb_harvol.jpg)"></div>
+<div class="fig"><img src="rc/r4_harvol.jpg" alt="ハーヴォル"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>ハーヴォル</h2><div class="home">ブリマール・ボルヴァルド</div>
+<p>厚い肩と胸、大きな手を持つ、高地と海の大柄な民。祖は北西の高地に住み、のちにその一部が、南の海べへ下った。</p></div></div>
+<div class="pg"><div class="box"><div class="flows"><div class="fl"><b>サーリング</b><span>は、海べへ下った流れ。船を造り、太い三つ編みに、自ら造った船の数だけ銅の輪を通す。</span></div><div class="fl"><b>フィヤルング</b><span>は、高地に残った流れ。輪はつけない。</span></div></div>
+<p>長い戦の折、サーリングは戦う両方の側に船を売った。フィヤルングは今も、彼らを「売った者」と呼ぶ。</p></div></div></div></section>
+
+<section class="race flip" id="r5"><div class="bg" style="background-image:url(v/kakiwa.jpg)"></div>
+<div class="fig"><img src="rc/r5_mizuchi.jpg" alt="ミヅチ"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>ミヅチ</h2><div class="home">カキワ・ナルタル・カクラ</div>
+<p>冠のように二本の角がまっすぐ立つ、東の果ての民。角に枝もねじれも無く、細い節の輪が巻く。首すじから腕を覆う小さなうろこは、光の向きで虹色にゆらぐ。</p></div></div>
+<div class="pg"><div class="box"><div class="flows"><div class="fl"><b>ヒムカ</b><span>は、海の島まで行き切った流れ。深い青緑の漆の色をまとい、名の一字を入れた漆の札を腰に下げる。</span></div><div class="fl"><b>タルチン</b><span>は、草原に住んだ流れ。鞍に、部族の色の吹き流しを立てる。</span></div></div>
+<p>うろこの色も流れで分かれ、島の者は青緑に、草原の者は琥珀に寄る。</p></div></div></div></section>
+
+<section class="race" id="r6"><div class="bg" style="background-image:url(v/fornas.jpg)"></div>
+<div class="fig"><img src="rc/r6_borean.jpg" alt="ボレアン"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>ボレアン</h2><div class="home">アクイロス</div>
+<p>胸と肩が樽のように厚い、北の民。目は銀を帯びた淡い水色に寄り、髪の毛先は白銀にけむる。寒さに、ほおが赤く染まる。</p></div></div>
+<div class="pg"><div class="box"><div class="flows"><div class="fl"><b>ゲリダン</b><span>は、古くから北に生きる流れ。頭から大きな毛皮の肩掛けをかぶる。</span></div><div class="fl"><b>アウステル</b><span>は、のちに北へ来た流れで、帝国デベラトールの根。腰までの短い綿入れの上着を着て、留め具は無地の銀。</span></div></div>
+<p>今もゲリダンは、帝国の人を「南から来た者」と語る。</p></div></div></div></section>
+
+<section class="race flip" id="r7"><div class="bg" style="background-image:url(v/henua.jpg)"></div>
+<div class="fig"><img src="rc/r7_teava.jpg" alt="テアヴァ"></div>
+<div class="txt"><div class="pg"><div class="box"><h2>テアヴァ</h2><div class="home">ヘヌア・ヴァイホロ・ブリマール</div>
+<p>細く長い手足を持つ、南の島の民。帆と同じかご編みの肩当てをつける。肩掛けにも腰の布にも帆にも、浅い海の底にゆれる光の網を染める。</p></div></div>
+<div class="pg"><div class="box"><p>島で舟を迎えた流れと、その舟で来た流れがある。迎えた側は布に島の守り神の色を差し、来た側は布の端に舟の形を縫い取る。</p></div></div></div></section>
+
+<section class="shut"><p class="m">人の町の外、荒れ地には、言葉と知恵を持つ獣の民も生きている。</p><nav class="next" aria-label="次へ"><a href="map.html">世界地図へ</a><a href="gods.html">十二柱と暦へ</a></nav></section>
+
+<footer class="gfoot">ミーヴェラ<br><small>© 2026 Mievela　映像と絵は、生成AIを使って作っています。　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.race').forEach(r=>io.observe(r));
+
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.35});
+document.querySelectorAll('.pg').forEach(p=>io2.observe(p));
+
+const pairs=[...document.querySelectorAll('.race')].filter(r=>r.querySelector('.fig.two')).map(r=>[r,r.querySelectorAll('.pg')[1]]).filter(x=>x[1]);
+const swap=()=>{for(const[r,p]of pairs)r.classList.toggle('p2',p.getBoundingClientRect().top<innerHeight*.65)};
+addEventListener('scroll',swap,{passive:true});addEventListener('resize',swap);swap();
+</script>
+</body></html>
