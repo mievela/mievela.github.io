@@ -178,7 +178,7 @@ tr.innerHTML=S.map((s,i)=>{
  return `<section id="at-${i}" class="${cls}" style="--h:${s.h}vh;${s.c?'--c:'+s.c:''}" data-i="${i}">${inner}${stops(s).map((f,j)=>`<i class="snap${j?'':' head'}" style="top:${((s.h-100)*f).toFixed(2)}vh"></i>`).join('')}</section>`;
 }).join('');
 const segs=[...tr.children];
-tr.insertAdjacentHTML('afterend','<footer class="gfoot">ミーヴェラ<br><small>© 2026 Mievela　映像と絵は、生成AIを使って作っています。　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>');
+tr.insertAdjacentHTML('afterend','<footer class="gfoot">ミーヴェラ<br><small>© 2026 Mievela　フォント：Shippori Mincho、Zen Kaku Gothic New（SIL Open Font License）　地図の描画：three.js（MIT License）</small></footer>');
 
 stage.innerHTML=S.map((s,i)=>{
  const img=s.img?`<div class="img" style="background-image:url(${s.img})"></div>`:'';
